@@ -76,7 +76,7 @@ export function MapToolbar({
           onClick={onToggleSplitView}
           title={appMode === 'split' ? 'Full 2D Map' : 'Split View (2D Satellite + 3D Globe)'}
           aria-label="Toggle Split View"
-          className={`p-2 sm:p-2.5 transition border-b border-slate-200/70 flex items-center justify-center cursor-pointer ${
+          className={`p-2 sm:p-2.5 transition border-b border-slate-200/70 hidden md:flex items-center justify-center cursor-pointer ${
             appMode === 'split'
               ? 'bg-emerald-600 text-white'
               : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-50'

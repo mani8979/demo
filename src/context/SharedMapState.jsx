@@ -15,6 +15,7 @@ import {
   mapLibreZoomFromAltitude,
 } from '../config/mapConfig';
 import { haversineDistanceMeters } from '../utils/geoUtils';
+import { isMobileScreenWidth } from '../utils/mobilePerf';
 
 const ANCHOR_STORAGE_KEY = 'emerald_meadows_anchor_v1';
 const SharedMapContext = createContext(null);
@@ -88,7 +89,7 @@ export function SharedMapStateProvider({ children }) {
     isAnchor: true,
   }));
   const [mapStyleMode, setMapStyleMode] = useState('satellite');
-  const [appMode, setAppMode] = useState('split');
+  const [appMode, setAppMode] = useState(() => (isMobileScreenWidth() ? '2d' : 'split'));
   const [mobilePanel, setMobilePanel] = useState('2d');
   const [cesiumViewStyle, setCesiumViewStyle] = useState('oblique');
   const [showRoute, setShowRoute] = useState(false);

@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { DEMO_PROPERTY_LOCATION, GEO_SCALE_PRESETS } from './config/mapConfig';
 import { SharedMapStateProvider, useSharedMapState } from './context/SharedMapState';
+import { isMobileScreenWidth } from './utils/mobilePerf';
 import { usePlotsStore } from './hooks/usePlotsStore';
 import { useMeasurement } from './hooks/useMeasurement';
 import { haversineDistanceMeters } from './utils/geoUtils';
@@ -141,7 +142,7 @@ function EmeraldMeadowsShell() {
 
       selectPlot(plot.plotNumber);
       focusProperty('oblique', plot);
-      if (appMode === '2d') {
+      if (appMode === '2d' && !isMobileScreenWidth()) {
         setAppMode('split');
       }
     },
@@ -156,14 +157,23 @@ function EmeraldMeadowsShell() {
   );
 
   const handleToggle3DHeaderButton = useCallback(() => {
-    if (isNearPropertyScale && appMode === '3d') {
-      setAppMode('split');
-      return;
+    const mobile = isMobileScreenWidth();
+    if (appMode === '3d') {
+      if (mobile) {
+        setMobilePanel('2d');
+        setAppMode('2d');
+        return;
+      }
+      if (isNearPropertyScale) {
+        setAppMode('split');
+        return;
+      }
     }
     setThreeDTab('venture');
+    setMobilePanel('3d');
     focusProperty('oblique', null, null, { instant: true });
     setAppMode('3d');
-  }, [isNearPropertyScale, appMode, setAppMode, focusProperty]);
+  }, [isNearPropertyScale, appMode, setAppMode, setMobilePanel, focusProperty]);
 
   const handleGlobeNavigate = useCallback(() => {
     const order = ['world', 'continent', 'country', 'regional', 'property'];
@@ -312,7 +322,7 @@ function EmeraldMeadowsShell() {
             <button
               type="button"
               onClick={handleToggle3DHeaderButton}
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+              className={`hidden md:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
                 isNearPropertyScale && appMode === '3d'
                   ? 'bg-amber-400 text-slate-950 border-amber-200 shadow'
                   : 'bg-emerald-950/45 hover:bg-emerald-950/70 text-white border-emerald-300/25'
@@ -405,14 +415,14 @@ function EmeraldMeadowsShell() {
             />
           </div>
 
-          <div className="flex md:hidden items-center gap-0.5">
+          <div className="flex md:hidden items-center gap-0.5" aria-label="Mobile View Switcher">
             <ModePillButton
               active={appMode === '2d' || (appMode === 'split' && mobilePanel === '2d')}
               icon={MapIcon}
-              label="2D Satellite"
+              label="2D"
               onClick={() => {
-                if (appMode !== 'split') setAppMode('split');
                 setMobilePanel('2d');
+                setAppMode('2d');
                 if (!isEngineNearProperty('2d')) {
                   focusProperty('oblique', null, null, { instant: true });
                 }
@@ -421,10 +431,10 @@ function EmeraldMeadowsShell() {
             <ModePillButton
               active={appMode === '3d' || (appMode === 'split' && mobilePanel === '3d')}
               icon={Globe2}
-              label={isNearPropertyScale ? '3D Venture' : '3D Globe'}
+              label="3D"
               onClick={() => {
-                if (appMode !== 'split') setAppMode('split');
                 setMobilePanel('3d');
+                setAppMode('3d');
                 if (!isEngineNearProperty('3d')) {
                   focusProperty('oblique', null, null, { instant: true });
                 }

@@ -41,11 +41,15 @@ export default function DualMapLayout({
     return () => mq.removeEventListener?.('change', sync);
   }, []);
 
-  const isSplit = appMode === 'split';
-  const isLeftVisible =
-    appMode === '2d' || (isSplit && (!isMobileScreen || mobilePanel === '2d'));
-  const isRightVisible =
-    appMode === '3d' || (isSplit && (!isMobileScreen || mobilePanel === '3d'));
+  const activeMobileMode =
+    appMode === '3d' || (appMode === 'split' && mobilePanel === '3d') ? '3d' : '2d';
+  const isSplitDesktop = !isMobileScreen && appMode === 'split';
+  const isLeftVisible = isMobileScreen
+    ? activeMobileMode === '2d'
+    : appMode === '2d' || appMode === 'split';
+  const isRightVisible = isMobileScreen
+    ? activeMobileMode === '3d'
+    : appMode === '3d' || appMode === 'split';
 
   const [hasMounted2D, setHasMounted2D] = useState(isLeftVisible);
   const [hasMounted3D, setHasMounted3D] = useState(isRightVisible);
@@ -59,12 +63,12 @@ export default function DualMapLayout({
   }, [isRightVisible]);
 
   const leftSectionClass = isLeftVisible
-    ? isSplit && !isMobileScreen
+    ? isSplitDesktop
       ? 'flex w-full md:w-1/2 border-b md:border-b-0 md:border-r border-emerald-500/35'
       : 'flex w-full'
     : 'hidden';
   const rightSectionClass = isRightVisible
-    ? isSplit && !isMobileScreen
+    ? isSplitDesktop
       ? 'flex w-full md:w-1/2'
       : 'flex w-full'
     : 'hidden';
