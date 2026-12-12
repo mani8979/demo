@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Popup } from 'maplibre-gl';
 import { DEMO_PROPERTY_LOCATION, PLOT_STATUS_COLORS, PLOT_STATUS_META } from '../config/mapConfig';
 import { getPlotCentroid } from '../utils/geoUtils';
+import { isCoarseOrMobileViewport } from '../utils/mobilePerf';
 
 const ROUTE_ORIGIN = [78.4294, 17.2403]; // RGIA / Shamshabad Regional Junction
 
@@ -548,6 +549,7 @@ export default function GeoJSONLayer({
           });
 
           map.on('mousemove', 'venture-plots-fill', (e) => {
+            if (isCoarseOrMobileViewport()) return;
             const feature = e.features?.[0];
             if (!feature) return;
             map.getCanvas().style.cursor = 'pointer';
@@ -575,6 +577,7 @@ export default function GeoJSONLayer({
           });
 
           map.on('mouseleave', 'venture-plots-fill', () => {
+            if (isCoarseOrMobileViewport()) return;
             map.getCanvas().style.cursor = '';
             onHoverPlotRef.current?.(null);
             popupRef.current?.remove();

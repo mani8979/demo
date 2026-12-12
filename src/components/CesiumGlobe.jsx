@@ -38,12 +38,19 @@ import {
   TILE_PROVIDERS,
 } from '../config/mapConfig';
 import { useSharedMapState } from '../context/SharedMapState';
+import { isCoarseOrMobileViewport } from '../utils/mobilePerf';
 import { applyCesiumSatelliteLayers } from './SatelliteLayer';
 import { applyCesiumTerrain } from './TerrainLayer';
 import CesiumVentureLayer from './CesiumVentureLayer';
 import { buildEnuFrame, localXZToWGS84Cartesian } from '../utils/geojsonNormalizer';
 
 const ROUTE_ORIGIN = [78.4294, 17.2403];
+
+function computeDetailTier(altitudeMeters, mobilePerf) {
+  if (altitudeMeters < (mobilePerf ? 4500 : 28000)) return 'near';
+  if (altitudeMeters < (mobilePerf ? 120000 : 250000)) return 'preload';
+  return 'far';
+}
 
 export default function CesiumGlobe({
   plots,
@@ -58,6 +65,7 @@ export default function CesiumGlobe({
   onSelectPlot,
   onHoverPlot,
   onRelocatePlot,
+  isVisible = true,
 }) {
   const containerRef = useRef(null);
   const viewerRef = useRef(null);
@@ -66,22 +74,17 @@ export default function CesiumGlobe({
   const routeEntityRef = useRef(null);
   const dragPreviewEntityRef = useRef(null);
   const cesiumDragRef = useRef(null);
+  const compassIconRef = useRef(null);
   const isProgrammaticRef = useRef(false);
   const programTimerRef = useRef(null);
   const lastCameraEmitRef = useRef(0);
+  const lastHoverPickMsRef = useRef(0);
   const lastAppliedSeqRef = useRef(0);
   const lastHoveredPlotRef = useRef(null);
   const initialStyleAppliedRef = useRef(false);
   const terrainHeightRef = useRef(0);
-
-  const [viewerReady, setViewerReady] = useState(null);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [globeNotice, setGlobeNotice] = useState(null);
-  const [terrainLabel, setTerrainLabel] = useState('WGS84 Ellipsoid');
-  const [headingDeg, setHeadingDeg] = useState(0);
-  const [isTilted, setIsTilted] = useState(false);
-  const [localAltitudeMeters, setLocalAltitudeMeters] = useState(16500000);
-  const [isDraggingPlots, setIsDraggingPlots] = useState(false);
+  const isVisibleRef = useRef(isVisible);
+  isVisibleRef.current = isVisible;
 
   const {
     viewState,
@@ -100,6 +103,20 @@ export default function CesiumGlobe({
     resetToWorld,
     setPointerCoords,
   } = useSharedMapState();
+
+  const initialMobilePerf = isCoarseOrMobileViewport();
+  const isTiltedRef = useRef((viewState.pitchDeg ?? -90) > -75);
+  const isCesiumNearPropRef = useRef(viewState.altitudeMeters < 2500);
+  const detailTierRef = useRef(computeDetailTier(viewState.altitudeMeters, initialMobilePerf));
+
+  const [viewerReady, setViewerReady] = useState(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [globeNotice, setGlobeNotice] = useState(null);
+  const [terrainLabel, setTerrainLabel] = useState('WGS84 Ellipsoid');
+  const [isTilted, setIsTilted] = useState(isTiltedRef.current);
+  const [isCesiumNearProperty, setIsCesiumNearProperty] = useState(isCesiumNearPropRef.current);
+  const [detailTier, setDetailTier] = useState(detailTierRef.current);
+  const [isDraggingPlots, setIsDraggingPlots] = useState(false);
 
   const activeAnchor = propertyAnchor || DEMO_PROPERTY_LOCATION;
 
@@ -176,6 +193,7 @@ export default function CesiumGlobe({
 
     let viewer;
     try {
+      const mobilePerf = isCoarseOrMobileViewport();
       const hiddenCreditContainer = document.createElement('div');
       hiddenCreditContainer.style.display = 'none';
 
@@ -193,27 +211,41 @@ export default function CesiumGlobe({
         timeline: false,
         navigationHelpButton: false,
         navigationInstructionsInitiallyVisible: false,
-        requestRenderMode: false,
-        shadows: true,
-        terrainShadows: ShadowMode.ENABLED,
+        requestRenderMode: true,
+        maximumRenderTimeChange: Infinity,
+        shadows: !mobilePerf,
+        terrainShadows: mobilePerf ? ShadowMode.DISABLED : ShadowMode.ENABLED,
       });
 
-      // Space, sky atmosphere & realistic afternoon sun shadows on globe terrain
+      const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
+      if (mobilePerf) {
+        viewer.useBrowserRecommendedResolution = false;
+        viewer.resolutionScale = dpr > 1.4 ? 1.4 / dpr : 1.0;
+      } else {
+        viewer.useBrowserRecommendedResolution = true;
+        viewer.resolutionScale = 1.0;
+      }
+      viewer.scene.msaaSamples = 1;
+      if (viewer.scene.postProcessStages?.fxaa) {
+        viewer.scene.postProcessStages.fxaa.enabled = !mobilePerf;
+      }
+
+      // Space, sky atmosphere & daylight sun (~12:15 PM IST over India)
       viewer.scene.backgroundColor = Color.BLACK;
       if (viewer.scene.skyBox) viewer.scene.skyBox.show = true;
-      if (viewer.scene.sun) viewer.scene.sun.show = true;
-      if (viewer.scene.moon) viewer.scene.moon.show = true;
+      if (viewer.scene.sun) viewer.scene.sun.show = !mobilePerf;
+      if (viewer.scene.moon) viewer.scene.moon.show = !mobilePerf;
       if (viewer.scene.skyAtmosphere) viewer.scene.skyAtmosphere.show = true;
-      if (viewer.scene.fog) viewer.scene.fog.enabled = true;
+      if (viewer.scene.fog) viewer.scene.fog.enabled = !mobilePerf;
 
-      // High midday daylight sun (~12:15 PM IST over India) so plot colors appear vivid with soft short shadows
       viewer.clock.currentTime = JulianDate.fromIso8601('2026-04-15T06:45:00Z');
       viewer.scene.globe.baseColor = Color.fromCssColorString('#081726');
       viewer.scene.globe.enableLighting = false;
       viewer.scene.globe.depthTestAgainstTerrain = true;
-      viewer.scene.globe.maximumScreenSpaceError = 1.4;
+      viewer.scene.globe.maximumScreenSpaceError = mobilePerf ? 2.4 : 1.4;
+      viewer.scene.globe.tileCacheSize = mobilePerf ? 50 : 120;
 
-      // Prevent camera clipping through terrain + responsive smooth wheel scroll & depth picking
+      // Prevent camera clipping through terrain + responsive smooth wheel/touch zoom
       const ctrl = viewer.scene.screenSpaceCameraController;
       ctrl.enableInputs = true;
       ctrl.enableZoom = true;
@@ -236,14 +268,63 @@ export default function CesiumGlobe({
         if (!viewer.isDestroyed()) setTerrainLabel(label);
       });
 
+      const syncCameraUiState = (altMeters, pitchDegVal, headingRadVal = 0) => {
+        if (compassIconRef.current) {
+          const deg = Math.round(((CesiumMath.toDegrees(headingRadVal) % 360) + 360) % 360);
+          compassIconRef.current.style.transform = `rotate(${-deg}deg)`;
+        }
+        const tiltedNow = pitchDegVal > -75;
+        if (tiltedNow !== isTiltedRef.current) {
+          isTiltedRef.current = tiltedNow;
+          setIsTilted(tiltedNow);
+        }
+        const nearPropNow = altMeters < 2500;
+        if (nearPropNow !== isCesiumNearPropRef.current) {
+          isCesiumNearPropRef.current = nearPropNow;
+          setIsCesiumNearProperty(nearPropNow);
+        }
+        const tierNow = computeDetailTier(altMeters, mobilePerf);
+        if (tierNow !== detailTierRef.current) {
+          detailTierRef.current = tierNow;
+          setDetailTier(tierNow);
+        }
+      };
+
       markProgrammatic(650);
-      viewer.camera.setView({
-        destination: Cartesian3.fromDegrees(
+      lastAppliedSeqRef.current = viewState.seq;
+      if (viewState.useOrbitTarget) {
+        const targetCart = Cartesian3.fromDegrees(
           viewState.lng,
           viewState.lat,
-          viewState.altitudeMeters
-        ),
-      });
+          terrainHeightRef.current
+        );
+        const hpr = new HeadingPitchRange(
+          CesiumMath.toRadians(viewState.headingDeg || 0),
+          CesiumMath.toRadians(viewState.pitchDeg ?? -40),
+          viewState.rangeMeters || viewState.altitudeMeters
+        );
+        viewer.camera.lookAt(targetCart, hpr);
+        viewer.camera.lookAtTransform(Matrix4.IDENTITY);
+      } else {
+        viewer.camera.setView({
+          destination: Cartesian3.fromDegrees(
+            viewState.lng,
+            viewState.lat,
+            viewState.altitudeMeters
+          ),
+          orientation: {
+            heading: CesiumMath.toRadians(viewState.headingDeg || 0),
+            pitch: CesiumMath.toRadians(viewState.pitchDeg ?? -90),
+            roll: 0,
+          },
+        });
+      }
+      syncCameraUiState(
+        viewState.altitudeMeters,
+        viewState.pitchDeg ?? -90,
+        CesiumMath.toRadians(viewState.headingDeg || 0)
+      );
+      viewer.useDefaultRenderLoop = Boolean(isVisibleRef.current);
 
       const pinBuilder = new PinBuilder();
       const propCanvas = pinBuilder.fromText(
@@ -488,9 +569,16 @@ export default function CesiumGlobe({
                   ? cesiumDragRef.current.targetPlotNumber
                   : null,
             });
+            viewer.scene.requestRender();
           }
           return;
         }
+
+        // Skip expensive synchronous WebGL pick framebuffer reads on mobile/touch or rapid sweeps
+        if (mobilePerf) return;
+        const nowHover = performance.now();
+        if (nowHover - lastHoverPickMsRef.current < 70) return;
+        lastHoverPickMsRef.current = nowHover;
 
         const picked = viewer.scene.pick(movement.endPosition);
         const plotNum = picked?.id?.properties?.plotNumber?.getValue?.() || null;
@@ -526,21 +614,17 @@ export default function CesiumGlobe({
       domEl.addEventListener('pointerdown', onUserCesiumInput, { capture: true, passive: true });
       domEl.addEventListener('touchstart', onUserCesiumInput, { capture: true, passive: true });
 
+      const moveThrottleMs = mobilePerf ? 115 : 85;
       const handleCameraMove = () => {
         if (viewer.isDestroyed()) return;
-        const heading = CesiumMath.toDegrees(viewer.camera.heading);
         const pitchDeg = CesiumMath.toDegrees(viewer.camera.pitch);
-        setHeadingDeg(Math.round(((heading % 360) + 360) % 360));
-        setIsTilted(pitchDeg > -75);
-
         const metrics = readCameraCenterMetrics(viewer);
-        if (metrics) {
-          setLocalAltitudeMeters(metrics.altitudeMeters);
-        }
+        const alt = metrics?.altitudeMeters ?? Math.max(18, viewer.camera.positionCartographic?.height || 0);
+        syncCameraUiState(alt, pitchDeg, viewer.camera.heading);
 
         if (isProgrammaticRef.current) return;
         const now = performance.now();
-        if (now - lastCameraEmitRef.current < 90) return;
+        if (now - lastCameraEmitRef.current < moveThrottleMs) return;
         lastCameraEmitRef.current = now;
 
         if (metrics) reportTelemetryRef.current?.('cesium', metrics);
@@ -548,40 +632,45 @@ export default function CesiumGlobe({
 
       const handleMoveEnd = () => {
         if (viewer.isDestroyed()) return;
+        const pitchDeg = CesiumMath.toDegrees(viewer.camera.pitch);
         if (isProgrammaticRef.current) {
           isProgrammaticRef.current = false;
           if (programTimerRef.current) {
             clearTimeout(programTimerRef.current);
             programTimerRef.current = null;
           }
+          const eyeAlt = Math.max(18, viewer.camera.positionCartographic?.height || 0);
+          syncCameraUiState(eyeAlt, pitchDeg, viewer.camera.heading);
           return;
         }
         const metrics = readCameraCenterMetrics(viewer);
         if (metrics) {
-          setLocalAltitudeMeters(metrics.altitudeMeters);
+          syncCameraUiState(metrics.altitudeMeters, pitchDeg, viewer.camera.heading);
           reportTelemetryRef.current?.('cesium', metrics);
         }
       };
 
-      viewer.camera.percentageChanged = 0.04;
+      viewer.camera.percentageChanged = mobilePerf ? 0.06 : 0.04;
       viewer.camera.changed.addEventListener(handleCameraMove);
       viewer.camera.moveEnd.addEventListener(handleMoveEnd);
 
       viewerRef.current = viewer;
       setViewerReady(viewer);
       setIsLoaded(true);
+      viewer.scene.requestRender();
 
       const ro = new ResizeObserver((entries) => {
         if (viewer.isDestroyed()) return;
         const rect = entries?.[0]?.contentRect;
         const hasSize = !rect || (rect.width > 0 && rect.height > 0);
-        if (!hasSize) {
+        if (!hasSize || !isVisibleRef.current) {
           viewer.useDefaultRenderLoop = false;
           return;
         }
         viewer.useDefaultRenderLoop = true;
         markProgrammatic(600);
         viewer.resize();
+        viewer.scene.requestRender();
       });
       ro.observe(containerRef.current);
 
@@ -605,6 +694,25 @@ export default function CesiumGlobe({
     }
   }, []);
 
+  // 1B. Suspend WebGL render loop immediately when hidden (e.g. mobile 2D tab)
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer || viewer.isDestroyed()) return;
+    if (!isVisible) {
+      viewer.useDefaultRenderLoop = false;
+      return;
+    }
+    viewer.useDefaultRenderLoop = true;
+    const raf = requestAnimationFrame(() => {
+      if (!viewer.isDestroyed()) {
+        markProgrammatic(350);
+        viewer.resize();
+        viewer.scene.requestRender();
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [isVisible]);
+
   // 2. Style Switch (Satellite / Satellite Clean / Streets)
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -617,6 +725,7 @@ export default function CesiumGlobe({
     applyCesiumSatelliteLayers(viewer, mapStyleMode, (msg) => {
       if (!viewer.isDestroyed()) setGlobeNotice(msg);
     });
+    viewer.scene.requestRender();
   }, [mapStyleMode]);
 
   // 3. Synchronize Globe Camera ONLY on explicit SharedMapState preset/focus actions (independent of 2D scrolling)
@@ -628,9 +737,25 @@ export default function CesiumGlobe({
 
     if (viewState.source === 'cesium') return;
 
-    setLocalAltitudeMeters(viewState.altitudeMeters);
+    const mobilePerf = isCoarseOrMobileViewport();
+    const nearNow = viewState.altitudeMeters < 2500;
+    if (nearNow !== isCesiumNearPropRef.current) {
+      isCesiumNearPropRef.current = nearNow;
+      setIsCesiumNearProperty(nearNow);
+    }
+    const tierNow = computeDetailTier(viewState.altitudeMeters, mobilePerf);
+    if (tierNow !== detailTierRef.current) {
+      detailTierRef.current = tierNow;
+      setDetailTier(tierNow);
+    }
 
-    if (containerRef.current && containerRef.current.clientWidth > 0 && containerRef.current.clientHeight > 0) {
+    if (
+      isVisibleRef.current &&
+      containerRef.current &&
+      containerRef.current.clientWidth > 0 &&
+      containerRef.current.clientHeight > 0
+    ) {
+      markProgrammatic(450);
       viewer.useDefaultRenderLoop = true;
       viewer.resize();
     }
@@ -666,6 +791,7 @@ export default function CesiumGlobe({
         viewer.camera.cancelFlight?.();
         viewer.camera.lookAt(targetCartesian, hpr);
         viewer.camera.lookAtTransform(Matrix4.IDENTITY);
+        viewer.scene.requestRender();
       } else {
         const sphere = new BoundingSphere(targetCartesian, 12);
         markProgrammatic(1300);
@@ -702,6 +828,7 @@ export default function CesiumGlobe({
         )
       );
       viewer.camera.lookAtTransform(Matrix4.IDENTITY);
+      viewer.scene.requestRender();
     } else if (viewState.instant) {
       markProgrammatic(260);
       viewer.camera.cancelFlight?.();
@@ -717,6 +844,7 @@ export default function CesiumGlobe({
           roll: 0,
         },
       });
+      viewer.scene.requestRender();
     } else {
       markProgrammatic(1250);
       viewer.camera.flyTo({
@@ -762,6 +890,7 @@ export default function CesiumGlobe({
         curLat,
       ]);
     }
+    viewerRef.current?.scene?.requestRender?.();
   }, [activeAnchor.lng, activeAnchor.lat, dragPreviewDelta]);
 
   // 3C. Sync Cesium orbit controller & bright 3D drag footprint during direct move mode
@@ -787,6 +916,7 @@ export default function CesiumGlobe({
     if (!dragPreviewDelta || dragPreviewDelta.targetPlotNumber || !ventureBounds) {
       if (dragPreviewEntityRef.current) {
         dragPreviewEntityRef.current.show = false;
+        viewer.scene.requestRender();
       }
       return;
     }
@@ -828,6 +958,7 @@ export default function CesiumGlobe({
       dragPreviewEntityRef.current.show = true;
       dragPreviewEntityRef.current.polyline.positions = positions;
     }
+    viewer.scene.requestRender();
   }, [dragPreviewDelta, activeAnchor, ventureBounds]);
 
   // 4. Synchronized Selected Location Pin
@@ -844,12 +975,14 @@ export default function CesiumGlobe({
     if (entity.label) {
       entity.label.text = `${selectedLocation.label || 'Point'} (${selectedLocation.lat.toFixed(3)}°, ${selectedLocation.lng.toFixed(3)}°)`;
     }
+    viewerRef.current?.scene?.requestRender?.();
   }, [selectedLocation, activeAnchor.lng, activeAnchor.lat]);
 
   // 5. Access Route Polyline toggle
   useEffect(() => {
     if (routeEntityRef.current) {
       routeEntityRef.current.show = Boolean(showRoute);
+      viewerRef.current?.scene?.requestRender?.();
     }
   }, [showRoute]);
 
@@ -871,8 +1004,6 @@ export default function CesiumGlobe({
     });
   };
 
-  const isCesiumNearProperty = localAltitudeMeters < 2500;
-
   const handleToggleTilt = () => {
     if (isCesiumNearProperty) {
       focusProperty(isTilted ? 'topdown' : 'oblique');
@@ -881,6 +1012,7 @@ export default function CesiumGlobe({
     const viewer = viewerRef.current;
     if (!viewer || viewer.isDestroyed()) return;
     const nextTilted = !isTilted;
+    isTiltedRef.current = nextTilted;
     setIsTilted(nextTilted);
     markProgrammatic(650);
     viewer.camera.flyTo({
@@ -924,7 +1056,7 @@ export default function CesiumGlobe({
         hoveredPlotNumber={hoveredPlotNumber}
         matchingPlotSet={matchingPlotSet}
         isFilterActive={isFilterActive}
-        cameraAltitudeMeters={localAltitudeMeters}
+        detailTier={detailTier}
         onTerrainInfoChange={(info) => {
           setTerrainLabel(info);
           const m = String(info).match(/\(([-+]?\d+(?:\.\d+)?)m/);
@@ -933,8 +1065,8 @@ export default function CesiumGlobe({
       />
 
       {!isLoaded && (
-        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-slate-950/90 text-white">
-          <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900/90 px-4 py-2.5 text-xs font-medium shadow-xl">
+        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-slate-950/92 text-white">
+          <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900/95 px-4 py-2.5 text-xs font-medium shadow-xl">
             <Loader2 className="h-4 w-4 animate-spin text-emerald-400" />
             Initializing CesiumJS WGS84 Earth Globe...
           </div>
@@ -943,13 +1075,13 @@ export default function CesiumGlobe({
 
       {/* Top-Left Scale & Terrain Status */}
       <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap items-center gap-1.5">
-        <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/40 bg-slate-900/82 px-2.5 py-1 text-[11px] font-semibold text-white shadow backdrop-blur-md">
+        <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/40 bg-slate-900/92 md:bg-slate-900/82 px-2.5 py-1 text-[11px] font-semibold text-white shadow md:backdrop-blur-md">
           <Globe className="h-3.5 w-3.5 text-sky-400" />
           <span>
             3D <span className="hidden sm:inline">Earth &amp; Venture </span>Globe
           </span>
         </span>
-        <span className="hidden lg:inline-flex items-center rounded-lg border border-white/15 bg-slate-900/75 px-2 py-1 text-[10px] text-slate-300 backdrop-blur-md">
+        <span className="hidden lg:inline-flex items-center rounded-lg border border-white/15 bg-slate-900/85 md:bg-slate-900/75 px-2 py-1 text-[10px] text-slate-300 md:backdrop-blur-md">
           {terrainLabel}
         </span>
       </div>
@@ -963,11 +1095,11 @@ export default function CesiumGlobe({
           type="button"
           onClick={handleResetNorth}
           title="Align Globe North Up"
-          className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-slate-900/82 px-2 py-1 text-[11px] font-medium text-white shadow backdrop-blur-md hover:bg-slate-800 cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-slate-900/92 md:bg-slate-900/82 px-2 py-1 text-[11px] font-medium text-white shadow md:backdrop-blur-md hover:bg-slate-800 cursor-pointer"
         >
           <Compass
+            ref={compassIconRef}
             className="h-3.5 w-3.5 text-emerald-400 transition-transform"
-            style={{ transform: `rotate(${-headingDeg}deg)` }}
           />
           N
         </button>
@@ -975,7 +1107,7 @@ export default function CesiumGlobe({
           type="button"
           onClick={handleToggleTilt}
           title="Toggle Camera Tilt"
-          className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-slate-900/82 px-2 py-1 text-[11px] font-medium text-white shadow backdrop-blur-md hover:bg-slate-800 cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-slate-900/92 md:bg-slate-900/82 px-2 py-1 text-[11px] font-medium text-white shadow md:backdrop-blur-md hover:bg-slate-800 cursor-pointer"
         >
           <RotateCw className="h-3.5 w-3.5 text-sky-400" />
           <span className="hidden sm:inline">{isTilted ? 'Top' : 'Tilt'}</span>
@@ -1059,7 +1191,7 @@ export default function CesiumGlobe({
       )}
 
       {globeNotice && (
-        <div className="absolute bottom-8 left-3 z-10 flex max-w-sm items-start gap-2 rounded-lg border border-amber-400/50 bg-amber-950/90 px-3 py-2 text-[11px] text-amber-100 shadow-lg backdrop-blur-md">
+        <div className="absolute bottom-8 left-3 z-10 flex max-w-sm items-start gap-2 rounded-lg border border-amber-400/50 bg-amber-950/92 px-3 py-2 text-[11px] text-amber-100 shadow-lg md:backdrop-blur-md">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
           <span>{globeNotice}</span>
         </div>

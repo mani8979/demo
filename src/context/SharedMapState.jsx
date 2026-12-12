@@ -1,4 +1,13 @@
-import React, { createContext, useContext, useState, useCallback, useMemo, useRef } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  useMemo,
+  useRef,
+  useEffect,
+  useSyncExternalStore,
+} from 'react';
 import {
   DEMO_PROPERTY_LOCATION,
   GEO_SCALE_PRESETS,
@@ -70,22 +79,13 @@ export function SharedMapStateProvider({ children }) {
   const [dragPreviewDelta, setDragPreviewDelta] = useState(null); // { dLng, dLat, targetPlotNumber }
 
   const [viewState, setViewState] = useState(INITIAL_WORLD);
-  const [hudTelemetry, setHudTelemetry] = useState(() => ({
-    lng: INITIAL_WORLD.lng,
-    lat: INITIAL_WORLD.lat,
-    zoom: INITIAL_WORLD.zoom,
-    altitudeMeters: INITIAL_WORLD.altitudeMeters,
-    scaleKey: INITIAL_WORLD.scaleKey,
-  }));
+  const [scaleKey, setScaleKey] = useState(INITIAL_WORLD.scaleKey);
+  const [isNearPropertyScale, setIsNearPropertyScale] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState(() => ({
     lng: loadStoredAnchor().lng,
     lat: loadStoredAnchor().lat,
     label: DEMO_PROPERTY_LOCATION.label,
     isAnchor: true,
-  }));
-  const [pointerCoords, setPointerCoords] = useState(() => ({
-    lng: loadStoredAnchor().lng,
-    lat: loadStoredAnchor().lat,
   }));
   const [mapStyleMode, setMapStyleMode] = useState('satellite');
   const [appMode, setAppMode] = useState('split');
@@ -95,12 +95,79 @@ export function SharedMapStateProvider({ children }) {
 
   const seqRef = useRef(1);
   const driverRef = useRef({ source: null, expiresAt: 0 });
-  const hudTelemetryRef = useRef(hudTelemetry);
-  hudTelemetryRef.current = hudTelemetry;
+  const viewStateRef = useRef(viewState);
+  viewStateRef.current = viewState;
+  const propertyAnchorRef = useRef(propertyAnchor);
+  propertyAnchorRef.current = propertyAnchor;
+
+  const hudTelemetryRef = useRef({
+    lng: INITIAL_WORLD.lng,
+    lat: INITIAL_WORLD.lat,
+    zoom: INITIAL_WORLD.zoom,
+    altitudeMeters: INITIAL_WORLD.altitudeMeters,
+    scaleKey: INITIAL_WORLD.scaleKey,
+    isNearPropertyScale: false,
+  });
+  const pointerCoordsRef = useRef({
+    lng: loadStoredAnchor().lng,
+    lat: loadStoredAnchor().lat,
+  });
+  const telemetryListenersRef = useRef(new Set());
+  const pointerListenersRef = useRef(new Set());
+  const lastPointerEmitMsRef = useRef(0);
+
   const enginePositionsRef = useRef({
     maplibre: { lng: INITIAL_WORLD.lng, lat: INITIAL_WORLD.lat, zoom: INITIAL_WORLD.zoom },
     cesium: { lng: INITIAL_WORLD.lng, lat: INITIAL_WORLD.lat, altitudeMeters: INITIAL_WORLD.altitudeMeters },
   });
+
+  const subscribeTelemetry = useCallback((listener) => {
+    telemetryListenersRef.current.add(listener);
+    return () => telemetryListenersRef.current.delete(listener);
+  }, []);
+
+  const getTelemetrySnapshot = useCallback(() => hudTelemetryRef.current, []);
+
+  const subscribePointer = useCallback((listener) => {
+    pointerListenersRef.current.add(listener);
+    return () => pointerListenersRef.current.delete(listener);
+  }, []);
+
+  const getPointerSnapshot = useCallback(() => pointerCoordsRef.current, []);
+
+  const publishTelemetrySnapshot = useCallback((nextSnap) => {
+    const anchor = propertyAnchorRef.current;
+    const dist = haversineDistanceMeters(
+      [nextSnap.lng, nextSnap.lat],
+      [anchor.lng, anchor.lat]
+    );
+    const nearProp = nextSnap.zoom >= 15.0 && dist <= 2500;
+    const enriched = {
+      ...nextSnap,
+      isNearPropertyScale: nearProp,
+    };
+    hudTelemetryRef.current = enriched;
+    telemetryListenersRef.current.forEach((fn) => fn());
+    setScaleKey((prev) => (prev === enriched.scaleKey ? prev : enriched.scaleKey));
+    setIsNearPropertyScale((prev) => (prev === nearProp ? prev : nearProp));
+  }, []);
+
+  const setPointerCoords = useCallback((coords) => {
+    if (!coords || !Number.isFinite(coords.lng) || !Number.isFinite(coords.lat)) return;
+    const now = performance.now();
+    if (now - lastPointerEmitMsRef.current < 55) return;
+    const prev = pointerCoordsRef.current;
+    if (Math.abs(coords.lng - prev.lng) < 0.00003 && Math.abs(coords.lat - prev.lat) < 0.00003) {
+      return;
+    }
+    lastPointerEmitMsRef.current = now;
+    pointerCoordsRef.current = { lng: coords.lng, lat: coords.lat };
+    pointerListenersRef.current.forEach((fn) => fn());
+  }, []);
+
+  useEffect(() => {
+    publishTelemetrySnapshot(hudTelemetryRef.current);
+  }, [propertyAnchor.lng, propertyAnchor.lat, publishTelemetrySnapshot]);
 
   const claimDriver = useCallback((source, durationMs = 700) => {
     driverRef.current = {
@@ -115,20 +182,10 @@ export function SharedMapStateProvider({ children }) {
     return activeSource === source;
   }, []);
 
-  const distanceToAnchorMeters = useMemo(
-    () =>
-      haversineDistanceMeters(
-        [hudTelemetry.lng, hudTelemetry.lat],
-        [propertyAnchor.lng, propertyAnchor.lat]
-      ),
-    [hudTelemetry.lng, hudTelemetry.lat, propertyAnchor.lng, propertyAnchor.lat]
-  );
-
-  const isNearPropertyScale = hudTelemetry.zoom >= 15.0 && distanceToAnchorMeters <= 2500;
-
-  const applyViewUpdate = useCallback((nextPartial) => {
-    const curHud = hudTelemetryRef.current;
-    setViewState((prev) => {
+  const applyViewUpdate = useCallback(
+    (nextPartial) => {
+      const prev = viewStateRef.current;
+      const curHud = hudTelemetryRef.current;
       const baseZoom = typeof nextPartial.zoomDelta === 'number' ? curHud.zoom : prev.zoom;
       const nextZoom =
         typeof nextPartial.zoomDelta === 'number'
@@ -157,7 +214,7 @@ export function SharedMapStateProvider({ children }) {
           ? nextPartial.altitudeMeters
           : altitudeFromMapLibreZoom(nextZoom, nextLat);
 
-      const scaleKey = nextPartial.scaleKey || classifyScaleKey(nextZoom);
+      const nextScaleKey = nextPartial.scaleKey || classifyScaleKey(nextZoom);
 
       seqRef.current += 1;
       const nextState = {
@@ -173,18 +230,12 @@ export function SharedMapStateProvider({ children }) {
           typeof nextPartial.useOrbitTarget === 'boolean'
             ? nextPartial.useOrbitTarget
             : false,
-        scaleKey,
+        scaleKey: nextScaleKey,
         instant: Boolean(nextPartial.instant),
         source: nextPartial.source || 'programmatic',
         seq: seqRef.current,
       };
-      setHudTelemetry({
-        lng: nextState.lng,
-        lat: nextState.lat,
-        zoom: nextState.zoom,
-        altitudeMeters: nextState.altitudeMeters,
-        scaleKey: nextState.scaleKey,
-      });
+
       if (nextState.source !== 'cesium') {
         enginePositionsRef.current.maplibre = {
           lng: nextState.lng,
@@ -199,13 +250,24 @@ export function SharedMapStateProvider({ children }) {
           altitudeMeters: nextState.altitudeMeters,
         };
       }
-      return nextState;
-    });
-  }, []);
 
-  // Updates CoordinateBar & scale readout from interactive 2D/3D movement WITHOUT moving the other camera!
-  const reportCameraTelemetry = useCallback((source, coords = {}) => {
-    setHudTelemetry((prev) => {
+      viewStateRef.current = nextState;
+      setViewState(nextState);
+      publishTelemetrySnapshot({
+        lng: nextState.lng,
+        lat: nextState.lat,
+        zoom: nextState.zoom,
+        altitudeMeters: nextState.altitudeMeters,
+        scaleKey: nextState.scaleKey,
+      });
+    },
+    [publishTelemetrySnapshot]
+  );
+
+  // Updates CoordinateBar & scale readout from interactive 2D/3D movement WITHOUT re-rendering map/globe/app trees
+  const reportCameraTelemetry = useCallback(
+    (source, coords = {}) => {
+      const prev = hudTelemetryRef.current;
       const nextLat =
         typeof coords.lat === 'number' ? Math.min(85, Math.max(-85, coords.lat)) : prev.lat;
       const nextLng = typeof coords.lng === 'number' ? coords.lng : prev.lng;
@@ -226,15 +288,16 @@ export function SharedMapStateProvider({ children }) {
         enginePositionsRef.current.cesium = { lng: nextLng, lat: nextLat, altitudeMeters: nextAlt };
       }
 
-      return {
+      publishTelemetrySnapshot({
         lng: nextLng,
         lat: nextLat,
         zoom: nextZoom,
         altitudeMeters: nextAlt,
         scaleKey: classifyScaleKey(nextZoom),
-      };
-    });
-  }, []);
+      });
+    },
+    [publishTelemetrySnapshot]
+  );
 
   const isEngineNearProperty = useCallback(
     (targetMode = 'split') => {
@@ -521,12 +584,15 @@ export function SharedMapStateProvider({ children }) {
       nudgePropertyAnchor,
       resetPropertyAnchor,
       viewState,
-      hudTelemetry,
+      scaleKey,
       selectedLocation,
       setSelectedLocation,
       selectGeoPoint,
-      pointerCoords,
       setPointerCoords,
+      subscribeTelemetry,
+      getTelemetrySnapshot,
+      subscribePointer,
+      getPointerSnapshot,
       mapStyleMode,
       setMapStyleMode,
       cycleMapStyle,
@@ -558,10 +624,14 @@ export function SharedMapStateProvider({ children }) {
       nudgePropertyAnchor,
       resetPropertyAnchor,
       viewState,
-      hudTelemetry,
+      scaleKey,
       selectedLocation,
       selectGeoPoint,
-      pointerCoords,
+      setPointerCoords,
+      subscribeTelemetry,
+      getTelemetrySnapshot,
+      subscribePointer,
+      getPointerSnapshot,
       mapStyleMode,
       cycleMapStyle,
       appMode,
@@ -591,4 +661,14 @@ export function useSharedMapState() {
     throw new Error('useSharedMapState must be used inside SharedMapStateProvider');
   }
   return ctx;
+}
+
+export function useHudTelemetry() {
+  const { subscribeTelemetry, getTelemetrySnapshot } = useSharedMapState();
+  return useSyncExternalStore(subscribeTelemetry, getTelemetrySnapshot, getTelemetrySnapshot);
+}
+
+export function usePointerCoords() {
+  const { subscribePointer, getPointerSnapshot } = useSharedMapState();
+  return useSyncExternalStore(subscribePointer, getPointerSnapshot, getPointerSnapshot);
 }

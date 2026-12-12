@@ -1,6 +1,6 @@
 import React from 'react';
 import { Info, Navigation, Globe2, MapPin } from 'lucide-react';
-import { useSharedMapState } from '../context/SharedMapState';
+import { useSharedMapState, useHudTelemetry, usePointerCoords } from '../context/SharedMapState';
 import { computeScaleDisplay } from '../config/mapConfig';
 
 function formatLatLng(value, posHem, negHem) {
@@ -18,12 +18,9 @@ function formatAltitude(meters) {
 }
 
 export function CoordinateBar({ onToggleLegend }) {
-  const {
-    hudTelemetry,
-    selectedLocation,
-    pointerCoords,
-    isNearPropertyScale,
-  } = useSharedMapState();
+  const { selectedLocation, isNearPropertyScale } = useSharedMapState();
+  const hudTelemetry = useHudTelemetry();
+  const pointerCoords = usePointerCoords();
 
   const activeCoords = pointerCoords || hudTelemetry;
   const zoomDisplay = `${hudTelemetry.zoom.toFixed(2)} (${formatAltitude(hudTelemetry.altitudeMeters)})`;

@@ -47,8 +47,7 @@ function formatGeoDistance(meters) {
 
 function EmeraldMeadowsShell() {
   const {
-    viewState,
-    hudTelemetry,
+    scaleKey,
     propertyAnchor,
     adminMoveMode,
     setAdminMoveMode,
@@ -168,11 +167,11 @@ function EmeraldMeadowsShell() {
 
   const handleGlobeNavigate = useCallback(() => {
     const order = ['world', 'continent', 'country', 'regional', 'property'];
-    const baseKey = hudTelemetry.scaleKey === 'plot' ? 'property' : hudTelemetry.scaleKey;
+    const baseKey = scaleKey === 'plot' ? 'property' : scaleKey;
     const curIdx = order.indexOf(baseKey);
     const nextKey = order[(curIdx + 1) % order.length];
     navigateToPreset(nextKey);
-  }, [hudTelemetry.scaleKey, navigateToPreset]);
+  }, [scaleKey, navigateToPreset]);
 
   const routeDistanceMeters = useMemo(() => {
     if (!showRoute) return 0;
@@ -207,7 +206,7 @@ function EmeraldMeadowsShell() {
   return (
     <div
       ref={rootRef}
-      className="relative w-screen h-screen flex flex-col overflow-hidden bg-slate-950 select-none"
+      className="relative w-full h-dvh flex flex-col overflow-hidden bg-slate-950 select-none"
     >
       {/* 1. EMERALD MEADOWS GREEN TOP HEADER */}
       <header className="relative z-30 bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#047857] text-white border-b border-emerald-400/20 shadow-lg px-3 sm:px-4 py-2 shrink-0">
@@ -441,8 +440,8 @@ function EmeraldMeadowsShell() {
         >
           {GEO_SCALE_PRESETS.map((preset) => {
             const active =
-              hudTelemetry.scaleKey === preset.key ||
-              (preset.key === 'property' && hudTelemetry.scaleKey === 'plot');
+              scaleKey === preset.key ||
+              (preset.key === 'property' && scaleKey === 'plot');
             return (
               <button
                 key={preset.key}
@@ -464,7 +463,7 @@ function EmeraldMeadowsShell() {
               type="button"
               onClick={() => handleFocusPlot(selectedPlot)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${
-                hudTelemetry.scaleKey === 'plot'
+                scaleKey === 'plot'
                   ? 'bg-sky-600 text-white shadow-sm'
                   : 'bg-slate-800/80 text-sky-300 hover:bg-slate-700'
               }`}
@@ -538,7 +537,7 @@ function EmeraldMeadowsShell() {
             <aside
               aria-label="Plot Query and Filters"
               onWheel={(e) => e.stopPropagation()}
-              className="w-[290px] sm:w-[320px] max-h-full flex flex-col bg-white/95 backdrop-blur-xl border border-emerald-900/15 rounded-3xl shadow-2xl overflow-hidden pointer-events-auto"
+              className="w-[290px] sm:w-[320px] max-h-full flex flex-col bg-white/98 md:bg-white/95 md:backdrop-blur-xl border border-emerald-900/15 rounded-3xl shadow-2xl overflow-hidden pointer-events-auto"
             >
               <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-emerald-50/70 shrink-0">
                 <div>
@@ -603,7 +602,7 @@ function EmeraldMeadowsShell() {
           <div
             data-testid="admin-direct-move-hud"
             onWheel={(e) => e.stopPropagation()}
-            className="absolute top-3 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-2xl bg-slate-950/94 text-white border border-sky-400/60 rounded-2xl px-3.5 py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2.5 text-xs pointer-events-auto backdrop-blur-md"
+            className="absolute top-3 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-2xl bg-slate-950/96 md:bg-slate-950/94 text-white border border-sky-400/60 rounded-2xl px-3.5 py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2.5 text-xs pointer-events-auto md:backdrop-blur-md"
           >
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-1.5 text-sky-300 font-bold">
@@ -776,7 +775,7 @@ function EmeraldMeadowsShell() {
         {measurement.isMeasuring && (
           <div
             onWheel={(e) => e.stopPropagation()}
-            className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 w-[calc(100%-1.5rem)] max-w-md bg-white/95 backdrop-blur-md border border-blue-200 rounded-2xl shadow-xl px-4 py-3 pointer-events-auto"
+            className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 w-[calc(100%-1.5rem)] max-w-md bg-white/98 md:bg-white/95 md:backdrop-blur-md border border-blue-200 rounded-2xl shadow-xl px-4 py-3 pointer-events-auto"
           >
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center gap-2 text-blue-700 font-semibold text-xs uppercase tracking-wide">

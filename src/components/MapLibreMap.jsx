@@ -10,6 +10,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { Compass, Layers, Loader2, MapPin, AlertTriangle } from 'lucide-react';
 import { DEMO_PROPERTY_LOCATION, TILE_PROVIDERS } from '../config/mapConfig';
 import { useSharedMapState } from '../context/SharedMapState';
+import { isCoarseOrMobileViewport } from '../utils/mobilePerf';
 import { buildMapLibreSatelliteStyle } from './SatelliteLayer';
 import GeoJSONLayer from './GeoJSONLayer';
 
@@ -49,6 +50,7 @@ export default function MapLibreMap({
   onSelectPlot,
   onHoverPlot,
   onRelocatePlot,
+  isVisible = true,
 }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
@@ -114,7 +116,8 @@ export default function MapLibreMap({
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
-    const map = new MapLibreInstance({
+    const mobilePerf = isCoarseOrMobileViewport();
+    const mapOptions = {
       container: containerRef.current,
       style: buildMapLibreSatelliteStyle(mapStyleMode),
       center: [viewState.lng, viewState.lat],
@@ -124,8 +127,15 @@ export default function MapLibreMap({
       minZoom: 1,
       maxZoom: 20.5,
       attributionControl: false,
-      antialias: true,
-    });
+      antialias: !mobilePerf,
+      fadeDuration: mobilePerf ? 120 : 250,
+      maxTileCacheSize: mobilePerf ? 80 : 250,
+    };
+    if (mobilePerf && typeof window !== 'undefined') {
+      mapOptions.pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    }
+
+    const map = new MapLibreInstance(mapOptions);
 
     map.addControl(new ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-left');
 
@@ -165,10 +175,11 @@ export default function MapLibreMap({
     domEl.addEventListener('pointerdown', cancelActiveFlightOnly, { capture: true, passive: true });
     domEl.addEventListener('touchstart', cancelActiveFlightOnly, { capture: true, passive: true });
 
+    const moveThrottleMs = mobilePerf ? 110 : 75;
     map.on('move', () => {
       if (isProgrammaticRef.current) return;
       const now = performance.now();
-      if (now - lastSyncEmitRef.current < 80) return;
+      if (now - lastSyncEmitRef.current < moveThrottleMs) return;
       lastSyncEmitRef.current = now;
       const center = map.getCenter();
       reportTelemetryRef.current?.('maplibre', {
@@ -250,10 +261,12 @@ export default function MapLibreMap({
               : null,
         });
       }
-      setPointerCoordsRef.current?.({
-        lng: e.lngLat.lng,
-        lat: e.lngLat.lat,
-      });
+      if (!mobilePerf) {
+        setPointerCoordsRef.current?.({
+          lng: e.lngLat.lng,
+          lat: e.lngLat.lat,
+        });
+      }
     });
 
     const finishAdminDrag = () => {
@@ -351,6 +364,15 @@ export default function MapLibreMap({
     };
   }, []);
 
+  // Resize MapLibre cleanly whenever mobile/desktop tab makes it visible again
+  useEffect(() => {
+    if (!isVisible) return;
+    const raf = requestAnimationFrame(() => {
+      mapRef.current?.resize();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [isVisible]);
+
   // Switch satellite / streets style cleanly
   useEffect(() => {
     const map = mapRef.current;
@@ -372,7 +394,14 @@ export default function MapLibreMap({
 
     if (viewState.source === 'maplibre') return;
 
-    if (containerRef.current && containerRef.current.clientWidth > 0 && containerRef.current.clientHeight > 0) {
+    if (progTimeoutRef.current) clearTimeout(progTimeoutRef.current);
+    isProgrammaticRef.current = true;
+
+    if (
+      containerRef.current &&
+      containerRef.current.clientWidth > 0 &&
+      containerRef.current.clientHeight > 0
+    ) {
       map.resize();
     }
 
@@ -382,10 +411,10 @@ export default function MapLibreMap({
     const dLat = Math.abs(curCenter.lat - viewState.lat);
     const dZoom = Math.abs(curZoom - viewState.zoom);
 
-    if (!viewState.instant && dLng < 1e-6 && dLat < 1e-6 && dZoom < 0.01) return;
-
-    if (progTimeoutRef.current) clearTimeout(progTimeoutRef.current);
-    isProgrammaticRef.current = true;
+    if (!viewState.instant && dLng < 1e-6 && dLat < 1e-6 && dZoom < 0.01) {
+      isProgrammaticRef.current = false;
+      return;
+    }
 
     const isInstantJump = viewState.source === 'cesium' || Boolean(viewState.instant);
     if (isInstantJump) {
@@ -483,19 +512,20 @@ export default function MapLibreMap({
       />
 
       {/* Panel badge + active imagery indicator */}
-      <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap items-center gap-1.5">
-        <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 bg-slate-900/80 px-2.5 py-1 text-[11px] font-semibold text-white shadow backdrop-blur-md">
-          <Compass className="h-3.5 w-3.5 text-emerald-400" />
-          2D World &amp; Property Map
+      <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap items-center gap-1.5 max-w-[calc(100%-9.5rem)] sm:max-w-none">
+        <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 bg-slate-900/90 md:bg-slate-900/80 px-2 sm:px-2.5 py-1 text-[11px] font-semibold text-white shadow md:backdrop-blur-md">
+          <Compass className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+          <span className="sm:hidden">2D Map</span>
+          <span className="hidden sm:inline">2D World &amp; Property Map</span>
         </span>
-        <span className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-slate-900/75 px-2 py-1 text-[10px] font-medium text-slate-200 backdrop-blur-md">
+        <span className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-white/15 bg-slate-900/88 md:bg-slate-900/75 px-2 py-1 text-[10px] font-medium text-slate-200 md:backdrop-blur-md">
           <Layers className="h-3 w-3 text-sky-400" />
           {basemapName}
         </span>
         {isLoadingTiles && (
-          <span className="inline-flex items-center gap-1 rounded-lg border border-sky-400/30 bg-slate-900/80 px-2 py-1 text-[10px] text-sky-200 backdrop-blur-md">
+          <span className="inline-flex items-center gap-1 rounded-lg border border-sky-400/30 bg-slate-900/90 md:bg-slate-900/80 px-2 py-1 text-[10px] text-sky-200 md:backdrop-blur-md">
             <Loader2 className="h-3 w-3 animate-spin" />
-            Loading tiles
+            <span className="hidden sm:inline">Loading tiles</span>
           </span>
         )}
       </div>
@@ -518,14 +548,14 @@ export default function MapLibreMap({
 
       {/* Graceful missing/blocked tile warning banner */}
       {tileNotice && (
-        <div className="absolute bottom-9 left-3 z-10 flex max-w-xs items-start gap-2 rounded-lg border border-amber-400/50 bg-amber-950/90 px-3 py-2 text-[11px] text-amber-100 shadow-lg backdrop-blur-md">
+        <div className="absolute bottom-9 left-3 z-10 flex max-w-xs items-start gap-2 rounded-lg border border-amber-400/50 bg-amber-950/92 px-3 py-2 text-[11px] text-amber-100 shadow-lg md:backdrop-blur-md">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
           <span>{tileNotice}</span>
         </div>
       )}
 
       {/* Provider Attribution */}
-      <div className="pointer-events-none absolute bottom-2 right-2 z-10 rounded bg-slate-950/70 px-1.5 py-0.5 text-[9px] text-slate-300 backdrop-blur-sm">
+      <div className="pointer-events-none absolute bottom-2 right-2 z-10 rounded bg-slate-950/85 md:bg-slate-950/70 px-1.5 py-0.5 text-[9px] text-slate-300 md:backdrop-blur-sm">
         {mapStyleMode === 'streets'
           ? TILE_PROVIDERS.streets.attribution
           : TILE_PROVIDERS.satellite.attribution}

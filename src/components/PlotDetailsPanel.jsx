@@ -36,7 +36,7 @@ export function PlotDetailsPanel({ plot, onClose, onOpenEnquiry, onFocusPlot }) 
       <aside
         aria-label={`Details for Plot ${plot.plotNumber}`}
         onWheel={(e) => e.stopPropagation()}
-        className="hidden lg:flex flex-col w-[335px] max-h-full bg-white/95 backdrop-blur-xl border border-emerald-900/12 rounded-3xl shadow-2xl shadow-slate-900/15 overflow-hidden pointer-events-auto"
+        className="hidden lg:flex flex-col w-[335px] max-h-full bg-white/96 md:backdrop-blur-xl border border-emerald-900/12 rounded-3xl shadow-2xl shadow-slate-900/15 overflow-hidden pointer-events-auto"
       >
         <div className="px-4 pt-3.5 pb-3 border-b border-slate-100 bg-gradient-to-br from-emerald-50/80 via-white to-white shrink-0">
           <div className="flex items-start justify-between gap-3">
@@ -154,7 +154,7 @@ export function PlotDetailsPanel({ plot, onClose, onOpenEnquiry, onFocusPlot }) 
         onWheel={(e) => e.stopPropagation()}
         className="lg:hidden fixed inset-x-0 bottom-[52px] sm:bottom-[32px] z-30 pointer-events-auto"
       >
-        <div className="mx-auto max-w-xl bg-white/97 backdrop-blur-xl border-t border-x border-emerald-900/10 rounded-t-3xl shadow-2xl shadow-slate-950/25 overflow-hidden">
+        <div className="mx-auto max-w-xl bg-white/98 border-t border-x border-emerald-900/10 rounded-t-3xl shadow-2xl shadow-slate-950/25 overflow-hidden">
           <div className="px-4 pt-2.5 pb-3 border-b border-slate-100">
             <div className="w-10 h-1 rounded-full bg-slate-300 mx-auto mb-2.5" />
             <div className="flex items-center justify-between gap-2">

@@ -23,7 +23,7 @@ export function MapLegend({ validation = null }) {
   return (
     <div
       onWheel={(e) => e.stopPropagation()}
-      className="bg-white/94 backdrop-blur-xl border border-emerald-900/12 rounded-2xl shadow-lg shadow-slate-900/10 pointer-events-auto max-w-[290px] overflow-hidden"
+      className="bg-white/97 md:bg-white/94 md:backdrop-blur-xl border border-emerald-900/12 rounded-2xl shadow-lg shadow-slate-900/10 pointer-events-auto max-w-[290px] overflow-hidden"
     >
       <button
         type="button"

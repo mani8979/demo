@@ -16,6 +16,7 @@ import {
   sampleTerrainMostDetailed,
 } from 'cesium';
 import { PLOT_STATUS_COLORS } from '../config/mapConfig';
+import { isCoarseOrMobileViewport } from '../utils/mobilePerf';
 import {
   buildEnuFrame,
   localXZToWGS84Cartesian,
@@ -112,7 +113,7 @@ export default function CesiumVentureLayer({
   hoveredPlotNumber,
   matchingPlotSet,
   isFilterActive,
-  cameraAltitudeMeters,
+  detailTier = 'far', // 'far' | 'preload' | 'near'
   onTerrainInfoChange,
 }) {
   const staticEntityIdsRef = useRef([]);
@@ -138,15 +139,15 @@ export default function CesiumVentureLayer({
       .join('|');
   }, [plots]);
 
-  // 1. Preload GLB assets smoothly as user zooms below 250 km; activate 3D GLB assets < 28 km
+  // 1. Preload GLB assets smoothly at regional zoom; activate 3D GLB assets at venture proximity
   useEffect(() => {
-    if (cameraAltitudeMeters < 250000) {
+    if (detailTier === 'preload' || detailTier === 'near') {
       preloadMasterplanGlbAssets();
     }
-    if (cameraAltitudeMeters < 28000 && !enableDetailedAssets) {
+    if (detailTier === 'near' && !enableDetailedAssets) {
       setEnableDetailedAssets(true);
     }
-  }, [cameraAltitudeMeters, enableDetailedAssets]);
+  }, [detailTier, enableDetailedAssets]);
 
   // 2. Sample real terrain elevation at anchor origin if World DEM terrain is configured
   useEffect(() => {
@@ -208,9 +209,13 @@ export default function CesiumVentureLayer({
       return ent;
     };
 
+    const mobilePerf = isCoarseOrMobileViewport();
+    const shadowCast = mobilePerf ? ShadowMode.DISABLED : ShadowMode.ENABLED;
+    const shadowReceive = mobilePerf ? ShadowMode.DISABLED : ShadowMode.RECEIVE_ONLY;
+
     const enu = buildEnuFrame(groundBaseElev, anchor);
-    const distVentureDetail = new DistanceDisplayCondition(0, 3800);
-    const distRoadMarks = new DistanceDisplayCondition(0, 1600);
+    const distVentureDetail = new DistanceDisplayCondition(0, mobilePerf ? 2600 : 3800);
+    const distRoadMarks = new DistanceDisplayCondition(0, mobilePerf ? 650 : 1600);
     const distRegionalOutline = new DistanceDisplayCondition(1500, 65000);
 
     const padX = 9;
@@ -253,7 +258,7 @@ export default function CesiumVentureLayer({
         height: groundBaseElev - 0.3,
         extrudedHeight: groundBaseElev + 0.02,
         material: Color.fromCssColorString('#527442').withAlpha(0.86),
-        shadows: ShadowMode.RECEIVE_ONLY,
+        shadows: shadowReceive,
         distanceDisplayCondition: distVentureDetail,
       },
     });
@@ -287,7 +292,7 @@ export default function CesiumVentureLayer({
           material: Color.fromCssColorString('#ebe6db'),
           outline: true,
           outlineColor: Color.fromCssColorString('#94a3b8'),
-          shadows: ShadowMode.ENABLED,
+          shadows: shadowCast,
           distanceDisplayCondition: distVentureDetail,
         },
       });
@@ -299,11 +304,12 @@ export default function CesiumVentureLayer({
       [maxX, maxZ],
       [minX, maxZ],
     ];
-    for (let x = minX + 13; x < maxX - 8; x += 13) {
+    const pierStep = mobilePerf ? 26 : 13;
+    for (let x = minX + 13; x < maxX - 8; x += pierStep) {
       piers.push([x, minZ]);
       if (Math.abs(x - gateCenterX) > gateGapHalf + 1.5) piers.push([x, maxZ]);
     }
-    for (let z = minZ + 13; z < maxZ - 8; z += 13) {
+    for (let z = minZ + 13; z < maxZ - 8; z += pierStep) {
       piers.push([minX, z]);
       piers.push([maxX, z]);
     }
@@ -317,7 +323,7 @@ export default function CesiumVentureLayer({
           height: groundBaseElev - 0.15,
           extrudedHeight: groundBaseElev + 1.95,
           material: Color.fromCssColorString('#dcd6c8'),
-          shadows: ShadowMode.ENABLED,
+          shadows: shadowCast,
           distanceDisplayCondition: distVentureDetail,
         },
       });
@@ -338,7 +344,7 @@ export default function CesiumVentureLayer({
             height: groundBaseElev - 0.12,
             extrudedHeight: groundBaseElev + 0.06,
             material: Color.fromCssColorString('#dcd7ca'),
-            shadows: ShadowMode.RECEIVE_ONLY,
+            shadows: shadowReceive,
             distanceDisplayCondition: distVentureDetail,
           },
         });
@@ -362,7 +368,7 @@ export default function CesiumVentureLayer({
           height: groundBaseElev + 0.065,
           extrudedHeight: groundBaseElev + 0.095,
           material: Color.fromCssColorString('#2c333e'),
-          shadows: ShadowMode.RECEIVE_ONLY,
+          shadows: shadowReceive,
           distanceDisplayCondition: distVentureDetail,
         },
       });
@@ -396,7 +402,8 @@ export default function CesiumVentureLayer({
         });
       });
 
-      for (let x = hx1 + 2.4; x <= hx2 - 2.4; x += 3.8) {
+      const dashStep = mobilePerf ? 7.6 : 3.8;
+      for (let x = hx1 + 2.4; x <= hx2 - 2.4; x += dashStep) {
         const inJ = verticalRoads.some((v) => x >= v.bounds.minX - 1.2 && x <= v.bounds.maxX + 1.2);
         if (inJ) continue;
         addEntity({
@@ -431,12 +438,13 @@ export default function CesiumVentureLayer({
           height: groundBaseElev + 0.068,
           extrudedHeight: groundBaseElev + 0.098,
           material: Color.fromCssColorString('#2c333e'),
-          shadows: ShadowMode.RECEIVE_ONLY,
+          shadows: shadowReceive,
           distanceDisplayCondition: distVentureDetail,
         },
       });
 
-      for (let z = vz1 + 2.4; z <= vz2 - 2.4; z += 3.8) {
+      const vDashStep = mobilePerf ? 7.6 : 3.8;
+      for (let z = vz1 + 2.4; z <= vz2 - 2.4; z += vDashStep) {
         const inJ = horizontalRoads.some((h) => z >= h.bounds.minZ - 1.2 && z <= h.bounds.maxZ + 1.2);
         if (inJ) continue;
         addEntity({
@@ -476,7 +484,7 @@ export default function CesiumVentureLayer({
             height: groundBaseElev + 0.068,
             extrudedHeight: groundBaseElev + 0.102,
             material: Color.fromCssColorString('#2c333e'),
-            shadows: ShadowMode.RECEIVE_ONLY,
+            shadows: shadowReceive,
             distanceDisplayCondition: distVentureDetail,
           },
         });
@@ -583,7 +591,7 @@ export default function CesiumVentureLayer({
           height: groundBaseElev + 0.065,
           extrudedHeight: groundBaseElev + 0.09,
           material: Color.fromCssColorString('#4eb857'),
-          shadows: ShadowMode.RECEIVE_ONLY,
+          shadows: shadowReceive,
           distanceDisplayCondition: distVentureDetail,
         },
       });
@@ -657,9 +665,11 @@ export default function CesiumVentureLayer({
     });
 
     staticEntityIdsRef.current = ids;
+    viewer.scene?.requestRender?.();
 
     return () => {
       removeEntitiesById(staticEntityIdsRef);
+      if (!viewer.isDestroyed()) viewer.scene?.requestRender?.();
     };
   }, [viewer, roads, parks, ventureBounds, layoutObjects, groundBaseElev, anchor.lng, anchor.lat, bearingDeg]);
 
@@ -681,9 +691,13 @@ export default function CesiumVentureLayer({
       selectionBeaconRef.current = null;
     }
 
+    const mobilePerf = isCoarseOrMobileViewport();
+    const shadowCast = mobilePerf ? ShadowMode.DISABLED : ShadowMode.ENABLED;
+    const shadowReceive = mobilePerf ? ShadowMode.DISABLED : ShadowMode.RECEIVE_ONLY;
+
     const enu = buildEnuFrame(groundBaseElev, anchor);
-    const distPlots = new DistanceDisplayCondition(0, 4800);
-    const distLabels = new DistanceDisplayCondition(0, 580);
+    const distPlots = new DistanceDisplayCondition(0, mobilePerf ? 3000 : 4800);
+    const distLabels = new DistanceDisplayCondition(0, mobilePerf ? 420 : 580);
 
     for (const plot of plots) {
       const outer = plot.polygons?.[0]?.[0];
@@ -712,7 +726,7 @@ export default function CesiumVentureLayer({
           material: new ColorMaterialProperty(
             Color.fromCssColorString('#d4ccb8').withAlpha(vis.soilAlpha)
           ),
-          shadows: ShadowMode.ENABLED,
+          shadows: shadowCast,
           distanceDisplayCondition: distPlots,
         },
       });
@@ -726,7 +740,7 @@ export default function CesiumVentureLayer({
           height: groundBaseElev + baseElev + 0.06,
           extrudedHeight: groundBaseElev + baseElev + extrudeH,
           material: new ColorMaterialProperty(vis.washColor),
-          shadows: ShadowMode.RECEIVE_ONLY,
+          shadows: shadowReceive,
           distanceDisplayCondition: distPlots,
         },
       });
@@ -746,7 +760,7 @@ export default function CesiumVentureLayer({
           material: new ColorMaterialProperty(vis.wallColor),
           outline: true,
           outlineColor: vis.wallOutlineColor,
-          shadows: ShadowMode.ENABLED,
+          shadows: shadowCast,
           distanceDisplayCondition: distPlots,
         },
       });
@@ -802,6 +816,8 @@ export default function CesiumVentureLayer({
       distanceDisplayCondition: distLabels,
     });
 
+    viewer.scene?.requestRender?.();
+
     return () => {
       for (const item of plotEntitiesRef.current) {
         if (!viewer.isDestroyed()) {
@@ -816,6 +832,7 @@ export default function CesiumVentureLayer({
         viewer.entities.remove(selectionBeaconRef.current);
         selectionBeaconRef.current = null;
       }
+      if (!viewer.isDestroyed()) viewer.scene?.requestRender?.();
     };
   }, [viewer, plotGeometryKey, groundBaseElev, anchor.lng, anchor.lat, bearingDeg]);
 
@@ -876,6 +893,7 @@ export default function CesiumVentureLayer({
         selectionBeaconRef.current.show = false;
       }
     }
+    viewer.scene?.requestRender?.();
   }, [
     viewer,
     plots,
@@ -893,11 +911,14 @@ export default function CesiumVentureLayer({
   useEffect(() => {
     if (!viewer || viewer.isDestroyed() || !enableDetailedAssets || !layoutObjects) return;
 
+    const mobilePerf = isCoarseOrMobileViewport();
+    const shadowCast = mobilePerf ? ShadowMode.DISABLED : ShadowMode.ENABLED;
+
     removeEntitiesById(detailAssetIdsRef);
     const ids = [];
     const enu = buildEnuFrame(groundBaseElev, anchor);
-    const distModels = new DistanceDisplayCondition(0, 2200);
-    const distSmallDetails = new DistanceDisplayCondition(0, 1400);
+    const distModels = new DistanceDisplayCondition(0, mobilePerf ? 950 : 2200);
+    const distSmallDetails = new DistanceDisplayCondition(0, mobilePerf ? 420 : 1400);
 
     const bearingRad = (bearingDeg * Math.PI) / 180;
     const addGlb = (
@@ -915,7 +936,7 @@ export default function CesiumVentureLayer({
         model: {
           uri,
           scale,
-          shadows: ShadowMode.ENABLED,
+          shadows: shadowCast,
           distanceDisplayCondition: dist,
         },
       });
@@ -986,9 +1007,11 @@ export default function CesiumVentureLayer({
     });
 
     detailAssetIdsRef.current = ids;
+    viewer.scene?.requestRender?.();
 
     return () => {
       removeEntitiesById(detailAssetIdsRef);
+      if (!viewer.isDestroyed()) viewer.scene?.requestRender?.();
     };
   }, [viewer, enableDetailedAssets, layoutObjects, groundBaseElev, anchor.lng, anchor.lat, bearingDeg]);
 
