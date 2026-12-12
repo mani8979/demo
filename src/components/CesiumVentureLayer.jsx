@@ -122,7 +122,7 @@ export default function CesiumVentureLayer({
   const selectionBeaconRef = useRef(null);
 
   const [groundBaseElev, setGroundBaseElev] = useState(0);
-  const [enableDetailedAssets, setEnableDetailedAssets] = useState(false);
+  const [enableDetailedAssets, setEnableDetailedAssets] = useState(() => detailTier === 'near');
 
   const anchor = propertyAnchor || resolveActiveAnchor();
   const bearingDeg = anchor.bearingDeg || 0;

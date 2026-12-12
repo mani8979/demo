@@ -74,17 +74,43 @@ const INITIAL_WORLD = {
   seq: 0,
 };
 
+function createInitialPropertyView(anchor) {
+  const lng = anchor?.lng ?? DEMO_PROPERTY_LOCATION.lng;
+  const lat = anchor?.lat ?? DEMO_PROPERTY_LOCATION.lat;
+  const initialZoom = isMobileScreenWidth() ? 17.75 : 17.95;
+  return {
+    lng,
+    lat,
+    zoom: initialZoom,
+    altitudeMeters: 225,
+    rangeMeters: 225,
+    pitchDeg: -40,
+    headingDeg: -22,
+    scaleKey: 'property',
+    useOrbitTarget: true,
+    instant: true,
+    source: 'init',
+    seq: 0,
+  };
+}
+
 export function SharedMapStateProvider({ children }) {
   const [propertyAnchor, setPropertyAnchor] = useState(loadStoredAnchor);
   const [adminMoveMode, setAdminMoveMode] = useState(null); // null | 'venture' | 'plot'
   const [dragPreviewDelta, setDragPreviewDelta] = useState(null); // { dLng, dLat, targetPlotNumber }
 
-  const [viewState, setViewState] = useState(INITIAL_WORLD);
-  const [scaleKey, setScaleKey] = useState(INITIAL_WORLD.scaleKey);
-  const [isNearPropertyScale, setIsNearPropertyScale] = useState(false);
+  const initialViewRef = useRef(null);
+  if (!initialViewRef.current) {
+    initialViewRef.current = createInitialPropertyView(propertyAnchor);
+  }
+  const initialView = initialViewRef.current;
+
+  const [viewState, setViewState] = useState(initialView);
+  const [scaleKey, setScaleKey] = useState(initialView.scaleKey);
+  const [isNearPropertyScale, setIsNearPropertyScale] = useState(true);
   const [selectedLocation, setSelectedLocation] = useState(() => ({
-    lng: loadStoredAnchor().lng,
-    lat: loadStoredAnchor().lat,
+    lng: propertyAnchor.lng,
+    lat: propertyAnchor.lat,
     label: DEMO_PROPERTY_LOCATION.label,
     isAnchor: true,
   }));
@@ -102,24 +128,28 @@ export function SharedMapStateProvider({ children }) {
   propertyAnchorRef.current = propertyAnchor;
 
   const hudTelemetryRef = useRef({
-    lng: INITIAL_WORLD.lng,
-    lat: INITIAL_WORLD.lat,
-    zoom: INITIAL_WORLD.zoom,
-    altitudeMeters: INITIAL_WORLD.altitudeMeters,
-    scaleKey: INITIAL_WORLD.scaleKey,
-    isNearPropertyScale: false,
+    lng: initialView.lng,
+    lat: initialView.lat,
+    zoom: initialView.zoom,
+    altitudeMeters: initialView.altitudeMeters,
+    scaleKey: initialView.scaleKey,
+    isNearPropertyScale: true,
   });
   const pointerCoordsRef = useRef({
-    lng: loadStoredAnchor().lng,
-    lat: loadStoredAnchor().lat,
+    lng: propertyAnchor.lng,
+    lat: propertyAnchor.lat,
   });
   const telemetryListenersRef = useRef(new Set());
   const pointerListenersRef = useRef(new Set());
   const lastPointerEmitMsRef = useRef(0);
 
   const enginePositionsRef = useRef({
-    maplibre: { lng: INITIAL_WORLD.lng, lat: INITIAL_WORLD.lat, zoom: INITIAL_WORLD.zoom },
-    cesium: { lng: INITIAL_WORLD.lng, lat: INITIAL_WORLD.lat, altitudeMeters: INITIAL_WORLD.altitudeMeters },
+    maplibre: { lng: initialView.lng, lat: initialView.lat, zoom: initialView.zoom },
+    cesium: {
+      lng: initialView.lng,
+      lat: initialView.lat,
+      altitudeMeters: initialView.altitudeMeters,
+    },
   });
 
   const subscribeTelemetry = useCallback((listener) => {

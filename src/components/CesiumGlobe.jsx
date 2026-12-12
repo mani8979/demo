@@ -654,6 +654,18 @@ export default function CesiumGlobe({
       viewer.camera.changed.addEventListener(handleCameraMove);
       viewer.camera.moveEnd.addEventListener(handleMoveEnd);
 
+      let lastTileRenderMs = 0;
+      const removeTileProgressListener = viewer.scene.globe.tileLoadProgressEvent.addEventListener(
+        (queuedTileCount) => {
+          if (viewer.isDestroyed() || !isVisibleRef.current) return;
+          const now = performance.now();
+          if (queuedTileCount === 0 || now - lastTileRenderMs >= 140) {
+            lastTileRenderMs = now;
+            viewer.scene.requestRender();
+          }
+        }
+      );
+
       viewerRef.current = viewer;
       setViewerReady(viewer);
       setIsLoaded(true);
@@ -676,6 +688,7 @@ export default function CesiumGlobe({
 
       return () => {
         ro.disconnect();
+        if (typeof removeTileProgressListener === 'function') removeTileProgressListener();
         window.removeEventListener('mouseup', finishCesiumDrag);
         domEl.removeEventListener('wheel', onUserCesiumInput, { capture: true });
         domEl.removeEventListener('pointerdown', onUserCesiumInput, { capture: true });

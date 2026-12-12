@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { Columns2 } from 'lucide-react';
 import { useSharedMapState } from '../context/SharedMapState';
 import { isMobileScreenWidth } from '../utils/mobilePerf';
 import MapLibreMap from './MapLibreMap';
-import CesiumGlobe from './CesiumGlobe';
+
+const CesiumGlobe = lazy(() => import('./CesiumGlobe'));
 
 export default function DualMapLayout({
   plots,
@@ -117,21 +118,32 @@ export default function DualMapLayout({
         )}
 
         {hasMounted3D && (
-          <CesiumGlobe
-            plots={plots}
-            roads={roads}
-            parks={parks}
-            ventureBounds={ventureBounds}
-            layoutObjects={layoutObjects}
-            selectedPlotNumber={selectedPlotNumber}
-            hoveredPlotNumber={hoveredPlotNumber}
-            matchingPlotSet={matchingPlotSet}
-            isFilterActive={isFilterActive}
-            onSelectPlot={onSelectPlot}
-            onHoverPlot={onHoverPlot}
-            onRelocatePlot={onRelocatePlot}
-            isVisible={isRightVisible}
-          />
+          <Suspense
+            fallback={
+              <div className="w-full h-full flex items-center justify-center bg-slate-950 text-white">
+                <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900/95 px-4 py-2.5 text-xs font-medium shadow-xl">
+                  <span className="h-3.5 w-3.5 rounded-full border-2 border-emerald-400 border-t-transparent animate-spin" />
+                  Loading 3D Earth &amp; Venture...
+                </div>
+              </div>
+            }
+          >
+            <CesiumGlobe
+              plots={plots}
+              roads={roads}
+              parks={parks}
+              ventureBounds={ventureBounds}
+              layoutObjects={layoutObjects}
+              selectedPlotNumber={selectedPlotNumber}
+              hoveredPlotNumber={hoveredPlotNumber}
+              matchingPlotSet={matchingPlotSet}
+              isFilterActive={isFilterActive}
+              onSelectPlot={onSelectPlot}
+              onHoverPlot={onHoverPlot}
+              onRelocatePlot={onRelocatePlot}
+              isVisible={isRightVisible}
+            />
+          </Suspense>
         )}
 
         {/* Hover Telemetry Strip on Cesium Globe when hovering a GeoJSON plot */}
