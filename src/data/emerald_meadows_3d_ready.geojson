@@ -1,0 +1,1458 @@
+{
+  "type": "FeatureCollection",
+  "name": "Emerald Meadows \u2013 3D Rendering Ready Demo",
+  "metadata": {
+    "description": "Synthetic demo only. Not a real property survey, legal boundary, or construction drawing.",
+    "coordinateNote": "Fictional WGS84 coordinates near 0,0 used only to test geometry rendering. Convert to local metric coordinates for 3D display.",
+    "crs": "OGC:CRS84 / WGS84",
+    "featureCounts": {
+      "plots": 20,
+      "roads": 7,
+      "parks": 1,
+      "amenities": 1
+    },
+    "layoutNotes": "Plot polygons are separated from road polygons. Each plot has a 40 ft frontage and depth calculated from its sample area in square yards. Road corridors are 20 ft wide.",
+    "renderingGuidance": {
+      "coordinateSystem": "WGS84 longitude, latitude in GeoJSON; convert once to a shared local metric coordinate system before rendering.",
+      "localOrigin": "Use the center of the combined feature bounds as the local scene origin.",
+      "units": "meters after projection; do not treat longitude/latitude degrees as meters.",
+      "geometrySourceOfTruth": "Feature geometry must be rendered without independent per-feature normalization, manual repositioning, or additional scaling.",
+      "plotRoadClearance": "Existing plot and road polygons have no positive-area intersections. Preserve the geometry as supplied.",
+      "renderHintsAreVisualOnly": true,
+      "note": "Tree, streetlight, people, building and material assets are not survey data; add them as separate 3D scene objects and do not let them alter plot or road geometry."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "A-101",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-101",
+        "areaSqYards": 200,
+        "dimensions": "40 x 45.0 ft",
+        "frontageFt": 40,
+        "depthFt": 45.0,
+        "priceINR": 1850000,
+        "facing": "East",
+        "roadWidthFt": 20,
+        "status": "available",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              2.3258180042324595e-05
+            ],
+            [
+              0.00010952259943985206,
+              2.3258180042324595e-05
+            ],
+            [
+              0.00010952259943985206,
+              0.00014730180693472248
+            ],
+            [
+              0.0,
+              0.00014730180693472248
+            ],
+            [
+              0.0,
+              2.3258180042324595e-05
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-102",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-102",
+        "areaSqYards": 225,
+        "dimensions": "40 x 50.6 ft",
+        "frontageFt": 40,
+        "depthFt": 50.6,
+        "priceINR": 1900000,
+        "facing": "West",
+        "roadWidthFt": 20,
+        "status": "booked",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00016428389915977809,
+              1.5505453361549733e-05
+            ],
+            [
+              0.00027380649859963014,
+              1.5505453361549733e-05
+            ],
+            [
+              0.00027380649859963014,
+              0.0001550545336154973
+            ],
+            [
+              0.00016428389915977809,
+              0.0001550545336154973
+            ],
+            [
+              0.00016428389915977809,
+              1.5505453361549733e-05
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-103",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-103",
+        "areaSqYards": 250,
+        "dimensions": "40 x 56.2 ft",
+        "frontageFt": 40,
+        "depthFt": 56.2,
+        "priceINR": 1950000,
+        "facing": "North",
+        "roadWidthFt": 20,
+        "status": "sold",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00032856779831955617,
+              7.75272668077487e-06
+            ],
+            [
+              0.00043809039775940823,
+              7.75272668077487e-06
+            ],
+            [
+              0.00043809039775940823,
+              0.00016280726029627217
+            ],
+            [
+              0.00032856779831955617,
+              0.00016280726029627217
+            ],
+            [
+              0.00032856779831955617,
+              7.75272668077487e-06
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-104",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-104",
+        "areaSqYards": 275,
+        "dimensions": "40 x 61.9 ft",
+        "frontageFt": 40,
+        "depthFt": 61.9,
+        "priceINR": 2000000,
+        "facing": "South",
+        "roadWidthFt": 20,
+        "status": "available",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0004928516974793343,
+              0.0
+            ],
+            [
+              0.0006023742969191864,
+              0.0
+            ],
+            [
+              0.0006023742969191864,
+              0.00017055998697704705
+            ],
+            [
+              0.0004928516974793343,
+              0.00017055998697704705
+            ],
+            [
+              0.0004928516974793343,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-105",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-105",
+        "areaSqYards": 200,
+        "dimensions": "40 x 45.0 ft",
+        "frontageFt": 40,
+        "depthFt": 45.0,
+        "priceINR": 2050000,
+        "facing": "East",
+        "roadWidthFt": 20,
+        "status": "reserved",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0006571355966391123,
+              2.3258180042324595e-05
+            ],
+            [
+              0.0007666581960789644,
+              2.3258180042324595e-05
+            ],
+            [
+              0.0007666581960789644,
+              0.00014730180693472248
+            ],
+            [
+              0.0006571355966391123,
+              0.00014730180693472248
+            ],
+            [
+              0.0006571355966391123,
+              2.3258180042324595e-05
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-106",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-106",
+        "areaSqYards": 225,
+        "dimensions": "40 x 50.6 ft",
+        "frontageFt": 40,
+        "depthFt": 50.6,
+        "priceINR": 2100000,
+        "facing": "West",
+        "roadWidthFt": 20,
+        "status": "available",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              0.0002411959411796625
+            ],
+            [
+              0.00010952259943985206,
+              0.0002411959411796625
+            ],
+            [
+              0.00010952259943985206,
+              0.0003807450214336101
+            ],
+            [
+              0.0,
+              0.0003807450214336101
+            ],
+            [
+              0.0,
+              0.0002411959411796625
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-107",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-107",
+        "areaSqYards": 250,
+        "dimensions": "40 x 56.2 ft",
+        "frontageFt": 40,
+        "depthFt": 56.2,
+        "priceINR": 2150000,
+        "facing": "North",
+        "roadWidthFt": 20,
+        "status": "booked",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00016428389915977809,
+              0.00023344321449888763
+            ],
+            [
+              0.00027380649859963014,
+              0.00023344321449888763
+            ],
+            [
+              0.00027380649859963014,
+              0.00038849774811438497
+            ],
+            [
+              0.00016428389915977809,
+              0.00038849774811438497
+            ],
+            [
+              0.00016428389915977809,
+              0.00023344321449888763
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-108",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-108",
+        "areaSqYards": 275,
+        "dimensions": "40 x 61.9 ft",
+        "frontageFt": 40,
+        "depthFt": 61.9,
+        "priceINR": 2200000,
+        "facing": "South",
+        "roadWidthFt": 20,
+        "status": "sold",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00032856779831955617,
+              0.00022569048781811277
+            ],
+            [
+              0.00043809039775940823,
+              0.00022569048781811277
+            ],
+            [
+              0.00043809039775940823,
+              0.0003962504747951598
+            ],
+            [
+              0.00032856779831955617,
+              0.0003962504747951598
+            ],
+            [
+              0.00032856779831955617,
+              0.00022569048781811277
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-109",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-109",
+        "areaSqYards": 200,
+        "dimensions": "40 x 45.0 ft",
+        "frontageFt": 40,
+        "depthFt": 45.0,
+        "priceINR": 2250000,
+        "facing": "East",
+        "roadWidthFt": 20,
+        "status": "available",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0004928516974793343,
+              0.0002489486678604374
+            ],
+            [
+              0.0006023742969191864,
+              0.0002489486678604374
+            ],
+            [
+              0.0006023742969191864,
+              0.00037299229475283525
+            ],
+            [
+              0.0004928516974793343,
+              0.00037299229475283525
+            ],
+            [
+              0.0004928516974793343,
+              0.0002489486678604374
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-110",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-110",
+        "areaSqYards": 225,
+        "dimensions": "40 x 50.6 ft",
+        "frontageFt": 40,
+        "depthFt": 50.6,
+        "priceINR": 2300000,
+        "facing": "West",
+        "roadWidthFt": 20,
+        "status": "reserved",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0006571355966391123,
+              0.0002411959411796625
+            ],
+            [
+              0.0007666581960789644,
+              0.0002411959411796625
+            ],
+            [
+              0.0007666581960789644,
+              0.0003807450214336101
+            ],
+            [
+              0.0006571355966391123,
+              0.0003807450214336101
+            ],
+            [
+              0.0006571355966391123,
+              0.0002411959411796625
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-111",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-111",
+        "areaSqYards": 250,
+        "dimensions": "40 x 56.2 ft",
+        "frontageFt": 40,
+        "depthFt": 56.2,
+        "priceINR": 2350000,
+        "facing": "North",
+        "roadWidthFt": 20,
+        "status": "available",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              0.00045913370231700037
+            ],
+            [
+              0.00010952259943985206,
+              0.00045913370231700037
+            ],
+            [
+              0.00010952259943985206,
+              0.0006141882359324977
+            ],
+            [
+              0.0,
+              0.0006141882359324977
+            ],
+            [
+              0.0,
+              0.00045913370231700037
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-112",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-112",
+        "areaSqYards": 275,
+        "dimensions": "40 x 61.9 ft",
+        "frontageFt": 40,
+        "depthFt": 61.9,
+        "priceINR": 2400000,
+        "facing": "South",
+        "roadWidthFt": 20,
+        "status": "booked",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00016428389915977809,
+              0.00045138097563622554
+            ],
+            [
+              0.00027380649859963014,
+              0.00045138097563622554
+            ],
+            [
+              0.00027380649859963014,
+              0.0006219409626132726
+            ],
+            [
+              0.00016428389915977809,
+              0.0006219409626132726
+            ],
+            [
+              0.00016428389915977809,
+              0.00045138097563622554
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-113",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-113",
+        "areaSqYards": 200,
+        "dimensions": "40 x 45.0 ft",
+        "frontageFt": 40,
+        "depthFt": 45.0,
+        "priceINR": 2450000,
+        "facing": "East",
+        "roadWidthFt": 20,
+        "status": "sold",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00032856779831955617,
+              0.00047463915567855014
+            ],
+            [
+              0.00043809039775940823,
+              0.00047463915567855014
+            ],
+            [
+              0.00043809039775940823,
+              0.000598682782570948
+            ],
+            [
+              0.00032856779831955617,
+              0.000598682782570948
+            ],
+            [
+              0.00032856779831955617,
+              0.00047463915567855014
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-114",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-114",
+        "areaSqYards": 225,
+        "dimensions": "40 x 50.6 ft",
+        "frontageFt": 40,
+        "depthFt": 50.6,
+        "priceINR": 2500000,
+        "facing": "West",
+        "roadWidthFt": 20,
+        "status": "available",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0004928516974793343,
+              0.00046688642899777525
+            ],
+            [
+              0.0006023742969191864,
+              0.00046688642899777525
+            ],
+            [
+              0.0006023742969191864,
+              0.0006064355092517228
+            ],
+            [
+              0.0004928516974793343,
+              0.0006064355092517228
+            ],
+            [
+              0.0004928516974793343,
+              0.00046688642899777525
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-115",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-115",
+        "areaSqYards": 250,
+        "dimensions": "40 x 56.2 ft",
+        "frontageFt": 40,
+        "depthFt": 56.2,
+        "priceINR": 2550000,
+        "facing": "North",
+        "roadWidthFt": 20,
+        "status": "reserved",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0006571355966391123,
+              0.00045913370231700037
+            ],
+            [
+              0.0007666581960789644,
+              0.00045913370231700037
+            ],
+            [
+              0.0007666581960789644,
+              0.0006141882359324977
+            ],
+            [
+              0.0006571355966391123,
+              0.0006141882359324977
+            ],
+            [
+              0.0006571355966391123,
+              0.00045913370231700037
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-116",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-116",
+        "areaSqYards": 275,
+        "dimensions": "40 x 61.9 ft",
+        "frontageFt": 40,
+        "depthFt": 61.9,
+        "priceINR": 2600000,
+        "facing": "South",
+        "roadWidthFt": 20,
+        "status": "available",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              0.0006770714634543383
+            ],
+            [
+              0.00010952259943985206,
+              0.0006770714634543383
+            ],
+            [
+              0.00010952259943985206,
+              0.0008476314504313853
+            ],
+            [
+              0.0,
+              0.0008476314504313853
+            ],
+            [
+              0.0,
+              0.0006770714634543383
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-117",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-117",
+        "areaSqYards": 200,
+        "dimensions": "40 x 45.0 ft",
+        "frontageFt": 40,
+        "depthFt": 45.0,
+        "priceINR": 2650000,
+        "facing": "East",
+        "roadWidthFt": 20,
+        "status": "booked",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00016428389915977809,
+              0.0007003296434966628
+            ],
+            [
+              0.00027380649859963014,
+              0.0007003296434966628
+            ],
+            [
+              0.00027380649859963014,
+              0.0008243732703890606
+            ],
+            [
+              0.00016428389915977809,
+              0.0008243732703890606
+            ],
+            [
+              0.00016428389915977809,
+              0.0007003296434966628
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-118",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-118",
+        "areaSqYards": 225,
+        "dimensions": "40 x 50.6 ft",
+        "frontageFt": 40,
+        "depthFt": 50.6,
+        "priceINR": 2700000,
+        "facing": "West",
+        "roadWidthFt": 20,
+        "status": "sold",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00032856779831955617,
+              0.000692576916815888
+            ],
+            [
+              0.00043809039775940823,
+              0.000692576916815888
+            ],
+            [
+              0.00043809039775940823,
+              0.0008321259970698355
+            ],
+            [
+              0.00032856779831955617,
+              0.0008321259970698355
+            ],
+            [
+              0.00032856779831955617,
+              0.000692576916815888
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-119",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-119",
+        "areaSqYards": 250,
+        "dimensions": "40 x 56.2 ft",
+        "frontageFt": 40,
+        "depthFt": 56.2,
+        "priceINR": 2750000,
+        "facing": "North",
+        "roadWidthFt": 20,
+        "status": "available",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0004928516974793343,
+              0.0006848241901351131
+            ],
+            [
+              0.0006023742969191864,
+              0.0006848241901351131
+            ],
+            [
+              0.0006023742969191864,
+              0.0008398787237506104
+            ],
+            [
+              0.0004928516974793343,
+              0.0008398787237506104
+            ],
+            [
+              0.0004928516974793343,
+              0.0006848241901351131
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-120",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-120",
+        "areaSqYards": 275,
+        "dimensions": "40 x 61.9 ft",
+        "frontageFt": 40,
+        "depthFt": 61.9,
+        "priceINR": 2800000,
+        "facing": "South",
+        "roadWidthFt": 20,
+        "status": "reserved",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "plot-surface",
+          "baseElevationM": 0.12,
+          "extrusionHeightM": 0.18,
+          "boundaryHeightM": 0.35,
+          "labelHeightM": 0.42,
+          "labelAnchor": "polygon-centroid",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0006571355966391123,
+              0.0006770714634543383
+            ],
+            [
+              0.0007666581960789644,
+              0.0006770714634543383
+            ],
+            [
+              0.0007666581960789644,
+              0.0008476314504313853
+            ],
+            [
+              0.0006571355966391123,
+              0.0008476314504313853
+            ],
+            [
+              0.0006571355966391123,
+              0.0006770714634543383
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "road",
+        "name": "Cross Street 1",
+        "surface": "asphalt",
+        "roadWidthFt": 20,
+        "demoOnly": true,
+        "render3D": {
+          "layer": "road-surface",
+          "baseElevationM": 0.04,
+          "extrusionHeightM": 0.03,
+          "surface": "asphalt",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00010952259943985206,
+              0.0
+            ],
+            [
+              0.00016428389915977809,
+              0.0
+            ],
+            [
+              0.00016428389915977809,
+              0.0008476314504313853
+            ],
+            [
+              0.00010952259943985206,
+              0.0008476314504313853
+            ],
+            [
+              0.00010952259943985206,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "road",
+        "name": "Cross Street 2",
+        "surface": "asphalt",
+        "roadWidthFt": 20,
+        "demoOnly": true,
+        "render3D": {
+          "layer": "road-surface",
+          "baseElevationM": 0.04,
+          "extrusionHeightM": 0.03,
+          "surface": "asphalt",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00027380649859963014,
+              0.0
+            ],
+            [
+              0.00032856779831955617,
+              0.0
+            ],
+            [
+              0.00032856779831955617,
+              0.0008476314504313853
+            ],
+            [
+              0.00027380649859963014,
+              0.0008476314504313853
+            ],
+            [
+              0.00027380649859963014,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "road",
+        "name": "Cross Street 3",
+        "surface": "asphalt",
+        "roadWidthFt": 20,
+        "demoOnly": true,
+        "render3D": {
+          "layer": "road-surface",
+          "baseElevationM": 0.04,
+          "extrusionHeightM": 0.03,
+          "surface": "asphalt",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00043809039775940823,
+              0.0
+            ],
+            [
+              0.0004928516974793343,
+              0.0
+            ],
+            [
+              0.0004928516974793343,
+              0.0008476314504313853
+            ],
+            [
+              0.00043809039775940823,
+              0.0008476314504313853
+            ],
+            [
+              0.00043809039775940823,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "road",
+        "name": "Cross Street 4",
+        "surface": "asphalt",
+        "roadWidthFt": 20,
+        "demoOnly": true,
+        "render3D": {
+          "layer": "road-surface",
+          "baseElevationM": 0.04,
+          "extrusionHeightM": 0.03,
+          "surface": "asphalt",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0006023742969191864,
+              0.0
+            ],
+            [
+              0.0006571355966391125,
+              0.0
+            ],
+            [
+              0.0006571355966391125,
+              0.0008476314504313853
+            ],
+            [
+              0.0006023742969191864,
+              0.0008476314504313853
+            ],
+            [
+              0.0006023742969191864,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "road",
+        "name": "Central Avenue 1",
+        "surface": "asphalt",
+        "roadWidthFt": 20,
+        "demoOnly": true,
+        "render3D": {
+          "layer": "road-surface",
+          "baseElevationM": 0.04,
+          "extrusionHeightM": 0.03,
+          "surface": "asphalt",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              0.00017055998697704705
+            ],
+            [
+              0.0007666581960789644,
+              0.00017055998697704705
+            ],
+            [
+              0.0007666581960789644,
+              0.00022569048781811277
+            ],
+            [
+              0.0,
+              0.00022569048781811277
+            ],
+            [
+              0.0,
+              0.00017055998697704705
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "road",
+        "name": "Central Avenue 2",
+        "surface": "asphalt",
+        "roadWidthFt": 20,
+        "demoOnly": true,
+        "render3D": {
+          "layer": "road-surface",
+          "baseElevationM": 0.04,
+          "extrusionHeightM": 0.03,
+          "surface": "asphalt",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              0.0003962504747951598
+            ],
+            [
+              0.0007666581960789644,
+              0.0003962504747951598
+            ],
+            [
+              0.0007666581960789644,
+              0.00045138097563622554
+            ],
+            [
+              0.0,
+              0.00045138097563622554
+            ],
+            [
+              0.0,
+              0.0003962504747951598
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "road",
+        "name": "Central Avenue 3",
+        "surface": "asphalt",
+        "roadWidthFt": 20,
+        "demoOnly": true,
+        "render3D": {
+          "layer": "road-surface",
+          "baseElevationM": 0.04,
+          "extrusionHeightM": 0.03,
+          "surface": "asphalt",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              0.0006219409626132726
+            ],
+            [
+              0.0007666581960789644,
+              0.0006219409626132726
+            ],
+            [
+              0.0007666581960789644,
+              0.0006770714634543383
+            ],
+            [
+              0.0,
+              0.0006770714634543383
+            ],
+            [
+              0.0,
+              0.0006219409626132726
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "park",
+        "name": "Community Green Park",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "park-surface",
+          "baseElevationM": 0.02,
+          "extrusionHeightM": 0.04,
+          "surface": "grass",
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0008214194957988904,
+              0.00022569048781811277
+            ],
+            [
+              0.0009035614453787795,
+              0.00022569048781811277
+            ],
+            [
+              0.0009035614453787795,
+              0.0003497341147105106
+            ],
+            [
+              0.0008214194957988904,
+              0.0003497341147105106
+            ],
+            [
+              0.0008214194957988904,
+              0.00022569048781811277
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "amenity",
+        "name": "Main Entrance",
+        "amenityType": "entrance",
+        "demoOnly": true,
+        "render3D": {
+          "layer": "amenity-marker",
+          "baseElevationM": 0.05,
+          "renderHintOnly": true
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.4915764205976074e-05,
+          -4.5218586647855734e-05
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,944 @@
+{
+  "type": "FeatureCollection",
+  "name": "fictional_real_estate_venture_demo",
+  "metadata": {
+    "description": "Synthetic demo only. Not a real property survey or legal boundary.",
+    "coordinateNote": "WGS84 longitude/latitude coordinates placed near 0,0 (ocean) solely for software testing.",
+    "crs": "OGC:CRS84 / WGS84",
+    "featureCounts": {
+      "plots": 20,
+      "roads": 1,
+      "parks": 1,
+      "amenities": 1
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "A-101",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-101",
+        "areaSqYards": 225,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 1850000,
+        "facing": "West",
+        "roadWidthFt": 30,
+        "status": "available",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.00015,
+              0.0
+            ],
+            [
+              0.00015,
+              0.00014
+            ],
+            [
+              0.0,
+              0.00014
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-102",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-102",
+        "areaSqYards": 250,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 1900000,
+        "facing": "North",
+        "roadWidthFt": 30,
+        "status": "booked",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00018,
+              0.0
+            ],
+            [
+              0.00033,
+              0.0
+            ],
+            [
+              0.00033,
+              0.00014
+            ],
+            [
+              0.00018,
+              0.00014
+            ],
+            [
+              0.00018,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-103",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-103",
+        "areaSqYards": 275,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 1950000,
+        "facing": "South",
+        "roadWidthFt": 30,
+        "status": "sold",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00036,
+              0.0
+            ],
+            [
+              0.00051,
+              0.0
+            ],
+            [
+              0.00051,
+              0.00014
+            ],
+            [
+              0.00036,
+              0.00014
+            ],
+            [
+              0.00036,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-104",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-104",
+        "areaSqYards": 200,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2000000,
+        "facing": "East",
+        "roadWidthFt": 30,
+        "status": "available",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00054,
+              0.0
+            ],
+            [
+              0.00069,
+              0.0
+            ],
+            [
+              0.00069,
+              0.00014
+            ],
+            [
+              0.00054,
+              0.00014
+            ],
+            [
+              0.00054,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-105",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-105",
+        "areaSqYards": 225,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2050000,
+        "facing": "West",
+        "roadWidthFt": 30,
+        "status": "reserved",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00072,
+              0.0
+            ],
+            [
+              0.00087,
+              0.0
+            ],
+            [
+              0.00087,
+              0.00014
+            ],
+            [
+              0.00072,
+              0.00014
+            ],
+            [
+              0.00072,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-106",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-106",
+        "areaSqYards": 250,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2100000,
+        "facing": "North",
+        "roadWidthFt": 30,
+        "status": "available",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              0.00018
+            ],
+            [
+              0.00015,
+              0.00018
+            ],
+            [
+              0.00015,
+              0.00031999999999999997
+            ],
+            [
+              0.0,
+              0.00031999999999999997
+            ],
+            [
+              0.0,
+              0.00018
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-107",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-107",
+        "areaSqYards": 275,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2150000,
+        "facing": "South",
+        "roadWidthFt": 30,
+        "status": "booked",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00018,
+              0.00018
+            ],
+            [
+              0.00033,
+              0.00018
+            ],
+            [
+              0.00033,
+              0.00031999999999999997
+            ],
+            [
+              0.00018,
+              0.00031999999999999997
+            ],
+            [
+              0.00018,
+              0.00018
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-108",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-108",
+        "areaSqYards": 200,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2200000,
+        "facing": "East",
+        "roadWidthFt": 30,
+        "status": "sold",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00036,
+              0.00018
+            ],
+            [
+              0.00051,
+              0.00018
+            ],
+            [
+              0.00051,
+              0.00031999999999999997
+            ],
+            [
+              0.00036,
+              0.00031999999999999997
+            ],
+            [
+              0.00036,
+              0.00018
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-109",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-109",
+        "areaSqYards": 225,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2250000,
+        "facing": "West",
+        "roadWidthFt": 30,
+        "status": "available",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00054,
+              0.00018
+            ],
+            [
+              0.00069,
+              0.00018
+            ],
+            [
+              0.00069,
+              0.00031999999999999997
+            ],
+            [
+              0.00054,
+              0.00031999999999999997
+            ],
+            [
+              0.00054,
+              0.00018
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-110",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-110",
+        "areaSqYards": 250,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2300000,
+        "facing": "North",
+        "roadWidthFt": 30,
+        "status": "reserved",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00072,
+              0.00018
+            ],
+            [
+              0.00087,
+              0.00018
+            ],
+            [
+              0.00087,
+              0.00031999999999999997
+            ],
+            [
+              0.00072,
+              0.00031999999999999997
+            ],
+            [
+              0.00072,
+              0.00018
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-111",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-111",
+        "areaSqYards": 275,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2350000,
+        "facing": "South",
+        "roadWidthFt": 30,
+        "status": "available",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              0.00036
+            ],
+            [
+              0.00015,
+              0.00036
+            ],
+            [
+              0.00015,
+              0.0005
+            ],
+            [
+              0.0,
+              0.0005
+            ],
+            [
+              0.0,
+              0.00036
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-112",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-112",
+        "areaSqYards": 200,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2400000,
+        "facing": "East",
+        "roadWidthFt": 30,
+        "status": "booked",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00018,
+              0.00036
+            ],
+            [
+              0.00033,
+              0.00036
+            ],
+            [
+              0.00033,
+              0.0005
+            ],
+            [
+              0.00018,
+              0.0005
+            ],
+            [
+              0.00018,
+              0.00036
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-113",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-113",
+        "areaSqYards": 225,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2450000,
+        "facing": "West",
+        "roadWidthFt": 30,
+        "status": "sold",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00036,
+              0.00036
+            ],
+            [
+              0.00051,
+              0.00036
+            ],
+            [
+              0.00051,
+              0.0005
+            ],
+            [
+              0.00036,
+              0.0005
+            ],
+            [
+              0.00036,
+              0.00036
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-114",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-114",
+        "areaSqYards": 250,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2500000,
+        "facing": "North",
+        "roadWidthFt": 30,
+        "status": "available",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00054,
+              0.00036
+            ],
+            [
+              0.00069,
+              0.00036
+            ],
+            [
+              0.00069,
+              0.0005
+            ],
+            [
+              0.00054,
+              0.0005
+            ],
+            [
+              0.00054,
+              0.00036
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-115",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-115",
+        "areaSqYards": 275,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2550000,
+        "facing": "South",
+        "roadWidthFt": 30,
+        "status": "reserved",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00072,
+              0.00036
+            ],
+            [
+              0.00087,
+              0.00036
+            ],
+            [
+              0.00087,
+              0.0005
+            ],
+            [
+              0.00072,
+              0.0005
+            ],
+            [
+              0.00072,
+              0.00036
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-116",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-116",
+        "areaSqYards": 200,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2600000,
+        "facing": "East",
+        "roadWidthFt": 30,
+        "status": "available",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0,
+              0.00054
+            ],
+            [
+              0.00015,
+              0.00054
+            ],
+            [
+              0.00015,
+              0.00068
+            ],
+            [
+              0.0,
+              0.00068
+            ],
+            [
+              0.0,
+              0.00054
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-117",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-117",
+        "areaSqYards": 225,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2650000,
+        "facing": "West",
+        "roadWidthFt": 30,
+        "status": "booked",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00018,
+              0.00054
+            ],
+            [
+              0.00033,
+              0.00054
+            ],
+            [
+              0.00033,
+              0.00068
+            ],
+            [
+              0.00018,
+              0.00068
+            ],
+            [
+              0.00018,
+              0.00054
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-118",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-118",
+        "areaSqYards": 250,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2700000,
+        "facing": "North",
+        "roadWidthFt": 30,
+        "status": "sold",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00036,
+              0.00054
+            ],
+            [
+              0.00051,
+              0.00054
+            ],
+            [
+              0.00051,
+              0.00068
+            ],
+            [
+              0.00036,
+              0.00068
+            ],
+            [
+              0.00036,
+              0.00054
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-119",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-119",
+        "areaSqYards": 275,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2750000,
+        "facing": "South",
+        "roadWidthFt": 30,
+        "status": "available",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00054,
+              0.00054
+            ],
+            [
+              0.00069,
+              0.00054
+            ],
+            [
+              0.00069,
+              0.00068
+            ],
+            [
+              0.00054,
+              0.00068
+            ],
+            [
+              0.00054,
+              0.00054
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "A-120",
+      "properties": {
+        "featureType": "plot",
+        "plotNumber": "A-120",
+        "areaSqYards": 200,
+        "dimensions": "40 x 45 ft",
+        "priceINR": 2800000,
+        "facing": "East",
+        "roadWidthFt": 30,
+        "status": "reserved",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.00072,
+              0.00054
+            ],
+            [
+              0.00087,
+              0.00054
+            ],
+            [
+              0.00087,
+              0.00068
+            ],
+            [
+              0.00072,
+              0.00068
+            ],
+            [
+              0.00072,
+              0.00054
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "road",
+        "name": "Central Avenue",
+        "surface": "asphalt",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -5e-05,
+              0.000335
+            ],
+            [
+              0.00088,
+              0.000335
+            ],
+            [
+              0.00088,
+              0.00038
+            ],
+            [
+              -5e-05,
+              0.00038
+            ],
+            [
+              -5e-05,
+              0.000335
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "park",
+        "name": "Community Green Park",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0.0009800000000000002,
+              0.00018
+            ],
+            [
+              0.0013000000000000002,
+              0.00018
+            ],
+            [
+              0.0013000000000000002,
+              0.00047999999999999996
+            ],
+            [
+              0.0009800000000000002,
+              0.00047999999999999996
+            ],
+            [
+              0.0009800000000000002,
+              0.00018
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "amenity",
+        "name": "Main Entrance",
+        "amenityType": "entrance",
+        "demoOnly": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0001,
+          -8e-05
+        ]
+      }
+    }
+  ]
+}

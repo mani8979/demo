@@ -1,0 +1,3178 @@
+[
+  {
+    "plotNumber": "C-101",
+    "area": 533,
+    "price": 9590000,
+    "dimensions": "80 x 60 ft",
+    "facing": "South",
+    "roadWidth": "100 ft",
+    "status": "available",
+    "category": "commercial",
+    "isSample": true,
+    "nearbyAmenities": [
+      "100 ft Approach Highway",
+      "Main Entrance Gate",
+      "40 ft South Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4001521,
+          17.3000226
+        ],
+        [
+          78.4003815,
+          17.3000226
+        ],
+        [
+          78.4003815,
+          17.3001879
+        ],
+        [
+          78.4001521,
+          17.3001879
+        ],
+        [
+          78.4001521,
+          17.3000226
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "C-102",
+    "area": 567,
+    "price": 10490000,
+    "dimensions": "85 x 60 ft",
+    "facing": "South",
+    "roadWidth": "100 ft",
+    "status": "sold",
+    "category": "commercial",
+    "isSample": true,
+    "nearbyAmenities": [
+      "100 ft Approach Highway",
+      "40 ft West Cross Avenue",
+      "Main Entrance Gate"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4003815,
+          17.3000226
+        ],
+        [
+          78.4006253,
+          17.3000226
+        ],
+        [
+          78.4006253,
+          17.3001879
+        ],
+        [
+          78.4003815,
+          17.3001879
+        ],
+        [
+          78.4003815,
+          17.3000226
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "C-103",
+    "area": 333,
+    "price": 6330000,
+    "dimensions": "50 x 60 ft",
+    "facing": "South",
+    "roadWidth": "100 ft",
+    "status": "booked",
+    "category": "commercial",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Main Entrance Gate",
+      "60 ft Grand Boulevard",
+      "100 ft Approach Highway"
+    ],
+    "coordinates": [
+      [
+        [
+          78.40074,
+          17.3000226
+        ],
+        [
+          78.4008834,
+          17.3000226
+        ],
+        [
+          78.4008834,
+          17.3001879
+        ],
+        [
+          78.40074,
+          17.3001879
+        ],
+        [
+          78.40074,
+          17.3000226
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "C-104",
+    "area": 333,
+    "price": 6490000,
+    "dimensions": "50 x 60 ft",
+    "facing": "South",
+    "roadWidth": "100 ft",
+    "status": "reserved",
+    "category": "commercial",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Main Entrance Gate",
+      "60 ft Grand Boulevard",
+      "Security Plaza"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4008834,
+          17.3000226
+        ],
+        [
+          78.4010268,
+          17.3000226
+        ],
+        [
+          78.4010268,
+          17.3001879
+        ],
+        [
+          78.4008834,
+          17.3001879
+        ],
+        [
+          78.4008834,
+          17.3000226
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "C-105",
+    "area": 600,
+    "price": 11800000,
+    "dimensions": "90 x 60 ft (Twin Plaza)",
+    "facing": "South",
+    "roadWidth": "100 ft",
+    "status": "available",
+    "category": "commercial",
+    "geometryType": "MultiPolygon",
+    "isSample": true,
+    "nearbyAmenities": [
+      "60 ft Grand Boulevard",
+      "Main Entrance Gate",
+      "100 ft Approach Highway"
+    ],
+    "coordinates": [
+      [
+        [
+          [
+            78.4012275,
+            17.3000282
+          ],
+          [
+            78.4013566,
+            17.3000282
+          ],
+          [
+            78.4013566,
+            17.3001824
+          ],
+          [
+            78.4012275,
+            17.3001824
+          ],
+          [
+            78.4012275,
+            17.3000282
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            78.4013853,
+            17.3000282
+          ],
+          [
+            78.4015143,
+            17.3000282
+          ],
+          [
+            78.4015143,
+            17.3001824
+          ],
+          [
+            78.4013853,
+            17.3001824
+          ],
+          [
+            78.4013853,
+            17.3000282
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "C-106",
+    "area": 533,
+    "price": 9700000,
+    "dimensions": "80 x 60 ft",
+    "facing": "South",
+    "roadWidth": "100 ft",
+    "status": "booked",
+    "category": "commercial",
+    "isSample": true,
+    "nearbyAmenities": [
+      "100 ft Approach Highway",
+      "40 ft East Cross Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.401629,
+          17.3000226
+        ],
+        [
+          78.4018585,
+          17.3000226
+        ],
+        [
+          78.4018585,
+          17.3001879
+        ],
+        [
+          78.401629,
+          17.3001879
+        ],
+        [
+          78.401629,
+          17.3000226
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "C-107",
+    "area": 533,
+    "price": 9590000,
+    "dimensions": "80 x 60 ft",
+    "facing": "South",
+    "roadWidth": "100 ft",
+    "status": "sold",
+    "category": "commercial",
+    "isSample": true,
+    "nearbyAmenities": [
+      "100 ft Approach Highway",
+      "30 ft East Perimeter Road"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4018585,
+          17.3000226
+        ],
+        [
+          78.4020879,
+          17.3000226
+        ],
+        [
+          78.4020879,
+          17.3001879
+        ],
+        [
+          78.4018585,
+          17.3001879
+        ],
+        [
+          78.4018585,
+          17.3000226
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-101",
+    "area": 200,
+    "price": 2500000,
+    "dimensions": "40 x 45 ft",
+    "facing": "East",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft West Cross Avenue",
+      "Central Emerald Park",
+      "Main Entrance Gate"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4004963,
+          17.300298
+        ],
+        [
+          78.4006253,
+          17.300298
+        ],
+        [
+          78.4006253,
+          17.3004082
+        ],
+        [
+          78.4004963,
+          17.3004082
+        ],
+        [
+          78.4004963,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-102",
+    "area": 200,
+    "price": 2600000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft South Avenue",
+      "Central Emerald Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4003815,
+          17.300298
+        ],
+        [
+          78.4004963,
+          17.300298
+        ],
+        [
+          78.4004963,
+          17.300422
+        ],
+        [
+          78.4003815,
+          17.300422
+        ],
+        [
+          78.4003815,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-103",
+    "area": 200,
+    "price": 2500000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft South Avenue",
+      "West Green Belt"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4002668,
+          17.300298
+        ],
+        [
+          78.4003815,
+          17.300298
+        ],
+        [
+          78.4003815,
+          17.300422
+        ],
+        [
+          78.4002668,
+          17.300422
+        ],
+        [
+          78.4002668,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-104",
+    "area": 200,
+    "price": 2560000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft South Avenue",
+      "30 ft West Perimeter Road"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4001521,
+          17.300298
+        ],
+        [
+          78.4002668,
+          17.300298
+        ],
+        [
+          78.4002668,
+          17.300422
+        ],
+        [
+          78.4001521,
+          17.300422
+        ],
+        [
+          78.4001521,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-105",
+    "area": 200,
+    "price": 2640000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft Central Boulevard",
+      "West Green Belt"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4001521,
+          17.300422
+        ],
+        [
+          78.4002668,
+          17.300422
+        ],
+        [
+          78.4002668,
+          17.3005459
+        ],
+        [
+          78.4001521,
+          17.3005459
+        ],
+        [
+          78.4001521,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-106",
+    "area": 200,
+    "price": 2600000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "reserved",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft Central Boulevard",
+      "Central Emerald Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4002668,
+          17.300422
+        ],
+        [
+          78.4003815,
+          17.300422
+        ],
+        [
+          78.4003815,
+          17.3005459
+        ],
+        [
+          78.4002668,
+          17.3005459
+        ],
+        [
+          78.4002668,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-107",
+    "area": 200,
+    "price": 2580000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft Central Boulevard",
+      "Central Emerald Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4003815,
+          17.300422
+        ],
+        [
+          78.4004963,
+          17.300422
+        ],
+        [
+          78.4004963,
+          17.3005459
+        ],
+        [
+          78.4003815,
+          17.3005459
+        ],
+        [
+          78.4003815,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-108",
+    "area": 250,
+    "price": 3400000,
+    "dimensions": "50 x 45 ft",
+    "facing": "East",
+    "roadWidth": "40 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft Central Boulevard",
+      "40 ft West Cross Avenue",
+      "Central Emerald Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4004963,
+          17.3004082
+        ],
+        [
+          78.4006253,
+          17.3004082
+        ],
+        [
+          78.4006253,
+          17.3005459
+        ],
+        [
+          78.4004963,
+          17.3005459
+        ],
+        [
+          78.4004963,
+          17.3004082
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-109",
+    "area": 175,
+    "price": 2310000,
+    "dimensions": "35 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "60 ft Grand Boulevard",
+      "Main Entrance Gate",
+      "Central Emerald Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.40074,
+          17.300298
+        ],
+        [
+          78.4008404,
+          17.300298
+        ],
+        [
+          78.4008404,
+          17.300422
+        ],
+        [
+          78.40074,
+          17.300422
+        ],
+        [
+          78.40074,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-112",
+    "area": 175,
+    "price": 2360000,
+    "dimensions": "35 x 45 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "60 ft Grand Boulevard",
+      "40 ft Central Boulevard"
+    ],
+    "coordinates": [
+      [
+        [
+          78.40074,
+          17.300422
+        ],
+        [
+          78.4008404,
+          17.300422
+        ],
+        [
+          78.4008404,
+          17.3005459
+        ],
+        [
+          78.40074,
+          17.3005459
+        ],
+        [
+          78.40074,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-110",
+    "area": 175,
+    "price": 2310000,
+    "dimensions": "35 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "60 ft Grand Boulevard",
+      "Main Entrance Gate",
+      "Central Emerald Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4008404,
+          17.300298
+        ],
+        [
+          78.4009408,
+          17.300298
+        ],
+        [
+          78.4009408,
+          17.300422
+        ],
+        [
+          78.4008404,
+          17.300422
+        ],
+        [
+          78.4008404,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-113",
+    "area": 175,
+    "price": 2360000,
+    "dimensions": "35 x 45 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "60 ft Grand Boulevard",
+      "40 ft Central Boulevard"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4008404,
+          17.300422
+        ],
+        [
+          78.4009408,
+          17.300422
+        ],
+        [
+          78.4009408,
+          17.3005459
+        ],
+        [
+          78.4008404,
+          17.3005459
+        ],
+        [
+          78.4008404,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-111",
+    "area": 175,
+    "price": 2490000,
+    "dimensions": "45 x 35 ft",
+    "facing": "East",
+    "roadWidth": "60 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "60 ft Grand Boulevard",
+      "Main Entrance Gate",
+      "Central Emerald Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4009408,
+          17.300298
+        ],
+        [
+          78.4010411,
+          17.300298
+        ],
+        [
+          78.4010411,
+          17.300422
+        ],
+        [
+          78.4009408,
+          17.300422
+        ],
+        [
+          78.4009408,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-114",
+    "area": 175,
+    "price": 2540000,
+    "dimensions": "45 x 35 ft",
+    "facing": "East",
+    "roadWidth": "60 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "60 ft Grand Boulevard",
+      "40 ft Central Boulevard"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4009408,
+          17.300422
+        ],
+        [
+          78.4010411,
+          17.300422
+        ],
+        [
+          78.4010411,
+          17.3005459
+        ],
+        [
+          78.4009408,
+          17.3005459
+        ],
+        [
+          78.4009408,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-115",
+    "area": 175,
+    "price": 2490000,
+    "dimensions": "45 x 35 ft",
+    "facing": "West",
+    "roadWidth": "60 ft",
+    "status": "reserved",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "60 ft Grand Boulevard",
+      "Clubhouse & Pool",
+      "40 ft South Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4012132,
+          17.300298
+        ],
+        [
+          78.4013136,
+          17.300298
+        ],
+        [
+          78.4013136,
+          17.300422
+        ],
+        [
+          78.4012132,
+          17.300422
+        ],
+        [
+          78.4012132,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-118",
+    "area": 175,
+    "price": 2540000,
+    "dimensions": "45 x 35 ft",
+    "facing": "West",
+    "roadWidth": "60 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Clubhouse & Pool",
+      "60 ft Grand Boulevard",
+      "40 ft Central Boulevard"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4012132,
+          17.300422
+        ],
+        [
+          78.4013136,
+          17.300422
+        ],
+        [
+          78.4013136,
+          17.3005459
+        ],
+        [
+          78.4012132,
+          17.3005459
+        ],
+        [
+          78.4012132,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-116",
+    "area": 175,
+    "price": 2290000,
+    "dimensions": "35 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "60 ft Grand Boulevard",
+      "Clubhouse & Pool",
+      "40 ft South Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4013136,
+          17.300298
+        ],
+        [
+          78.4014139,
+          17.300298
+        ],
+        [
+          78.4014139,
+          17.300422
+        ],
+        [
+          78.4013136,
+          17.300422
+        ],
+        [
+          78.4013136,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-119",
+    "area": 175,
+    "price": 2380000,
+    "dimensions": "35 x 45 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Clubhouse & Pool",
+      "60 ft Grand Boulevard",
+      "40 ft Central Boulevard"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4013136,
+          17.300422
+        ],
+        [
+          78.4014139,
+          17.300422
+        ],
+        [
+          78.4014139,
+          17.3005459
+        ],
+        [
+          78.4013136,
+          17.3005459
+        ],
+        [
+          78.4013136,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-117",
+    "area": 175,
+    "price": 2290000,
+    "dimensions": "35 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "60 ft Grand Boulevard",
+      "Clubhouse & Pool",
+      "40 ft South Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4014139,
+          17.300298
+        ],
+        [
+          78.4015143,
+          17.300298
+        ],
+        [
+          78.4015143,
+          17.300422
+        ],
+        [
+          78.4014139,
+          17.300422
+        ],
+        [
+          78.4014139,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-120",
+    "area": 175,
+    "price": 2380000,
+    "dimensions": "35 x 45 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Clubhouse & Pool",
+      "60 ft Grand Boulevard",
+      "40 ft Central Boulevard"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4014139,
+          17.300422
+        ],
+        [
+          78.4015143,
+          17.300422
+        ],
+        [
+          78.4015143,
+          17.3005459
+        ],
+        [
+          78.4014139,
+          17.3005459
+        ],
+        [
+          78.4014139,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-121",
+    "area": 200,
+    "price": 2520000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft South Avenue",
+      "Children's Tot-Lot Park",
+      "East Green Buffer"
+    ],
+    "coordinates": [
+      [
+        [
+          78.401629,
+          17.300298
+        ],
+        [
+          78.4017437,
+          17.300298
+        ],
+        [
+          78.4017437,
+          17.300422
+        ],
+        [
+          78.401629,
+          17.300422
+        ],
+        [
+          78.401629,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-125",
+    "area": 200,
+    "price": 2580000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Children's Tot-Lot Park",
+      "40 ft Central Boulevard",
+      "Clubhouse & Pool"
+    ],
+    "coordinates": [
+      [
+        [
+          78.401629,
+          17.300422
+        ],
+        [
+          78.4017437,
+          17.300422
+        ],
+        [
+          78.4017437,
+          17.3005459
+        ],
+        [
+          78.401629,
+          17.3005459
+        ],
+        [
+          78.401629,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-122",
+    "area": 200,
+    "price": 2550000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft South Avenue",
+      "Children's Tot-Lot Park",
+      "East Green Buffer"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4017437,
+          17.300298
+        ],
+        [
+          78.4018585,
+          17.300298
+        ],
+        [
+          78.4018585,
+          17.300422
+        ],
+        [
+          78.4017437,
+          17.300422
+        ],
+        [
+          78.4017437,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-126",
+    "area": 200,
+    "price": 2610000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "reserved",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Children's Tot-Lot Park",
+      "40 ft Central Boulevard",
+      "Clubhouse & Pool"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4017437,
+          17.300422
+        ],
+        [
+          78.4018585,
+          17.300422
+        ],
+        [
+          78.4018585,
+          17.3005459
+        ],
+        [
+          78.4017437,
+          17.3005459
+        ],
+        [
+          78.4017437,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-123",
+    "area": 200,
+    "price": 2580000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft South Avenue",
+      "Children's Tot-Lot Park",
+      "East Green Buffer"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4018585,
+          17.300298
+        ],
+        [
+          78.4019732,
+          17.300298
+        ],
+        [
+          78.4019732,
+          17.300422
+        ],
+        [
+          78.4018585,
+          17.300422
+        ],
+        [
+          78.4018585,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-127",
+    "area": 200,
+    "price": 2640000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Children's Tot-Lot Park",
+      "40 ft Central Boulevard",
+      "Clubhouse & Pool"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4018585,
+          17.300422
+        ],
+        [
+          78.4019732,
+          17.300422
+        ],
+        [
+          78.4019732,
+          17.3005459
+        ],
+        [
+          78.4018585,
+          17.3005459
+        ],
+        [
+          78.4018585,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-124",
+    "area": 200,
+    "price": 2610000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft South Avenue",
+      "Children's Tot-Lot Park",
+      "East Green Buffer"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4019732,
+          17.300298
+        ],
+        [
+          78.4020879,
+          17.300298
+        ],
+        [
+          78.4020879,
+          17.300422
+        ],
+        [
+          78.4019732,
+          17.300422
+        ],
+        [
+          78.4019732,
+          17.300298
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "A-128",
+    "area": 200,
+    "price": 2670000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Children's Tot-Lot Park",
+      "40 ft Central Boulevard",
+      "Clubhouse & Pool"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4019732,
+          17.300422
+        ],
+        [
+          78.4020879,
+          17.300422
+        ],
+        [
+          78.4020879,
+          17.3005459
+        ],
+        [
+          78.4019732,
+          17.3005459
+        ],
+        [
+          78.4019732,
+          17.300422
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "V-101",
+    "area": 222,
+    "price": 2970000,
+    "dimensions": "40 x 50 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "40 ft Central Boulevard",
+      "Walking Track"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4001521,
+          17.3006561
+        ],
+        [
+          78.4002668,
+          17.3006561
+        ],
+        [
+          78.4002668,
+          17.3007938
+        ],
+        [
+          78.4001521,
+          17.3007938
+        ],
+        [
+          78.4001521,
+          17.3006561
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "V-105",
+    "area": 222,
+    "price": 3020000,
+    "dimensions": "40 x 50 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "reserved",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "40 ft Park Avenue",
+      "Walking Track"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4001521,
+          17.3007938
+        ],
+        [
+          78.4002668,
+          17.3007938
+        ],
+        [
+          78.4002668,
+          17.3009315
+        ],
+        [
+          78.4001521,
+          17.3009315
+        ],
+        [
+          78.4001521,
+          17.3007938
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "V-102",
+    "area": 222,
+    "price": 2970000,
+    "dimensions": "40 x 50 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "40 ft Central Boulevard",
+      "Walking Track"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4002668,
+          17.3006561
+        ],
+        [
+          78.4003815,
+          17.3006561
+        ],
+        [
+          78.4003815,
+          17.3007938
+        ],
+        [
+          78.4002668,
+          17.3007938
+        ],
+        [
+          78.4002668,
+          17.3006561
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "V-106",
+    "area": 222,
+    "price": 3020000,
+    "dimensions": "40 x 50 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "40 ft Park Avenue",
+      "Walking Track"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4002668,
+          17.3007938
+        ],
+        [
+          78.4003815,
+          17.3007938
+        ],
+        [
+          78.4003815,
+          17.3009315
+        ],
+        [
+          78.4002668,
+          17.3009315
+        ],
+        [
+          78.4002668,
+          17.3007938
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "V-103",
+    "area": 222,
+    "price": 2970000,
+    "dimensions": "40 x 50 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "40 ft Central Boulevard",
+      "Walking Track"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4003815,
+          17.3006561
+        ],
+        [
+          78.4004963,
+          17.3006561
+        ],
+        [
+          78.4004963,
+          17.3007938
+        ],
+        [
+          78.4003815,
+          17.3007938
+        ],
+        [
+          78.4003815,
+          17.3006561
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "V-107",
+    "area": 222,
+    "price": 3020000,
+    "dimensions": "40 x 50 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "40 ft Park Avenue",
+      "Walking Track"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4003815,
+          17.3007938
+        ],
+        [
+          78.4004963,
+          17.3007938
+        ],
+        [
+          78.4004963,
+          17.3009315
+        ],
+        [
+          78.4003815,
+          17.3009315
+        ],
+        [
+          78.4003815,
+          17.3007938
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "V-104",
+    "area": 250,
+    "price": 3500000,
+    "dimensions": "50 x 45 ft",
+    "facing": "East",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "40 ft Central Boulevard",
+      "Walking Track"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4004963,
+          17.3006561
+        ],
+        [
+          78.4006253,
+          17.3006561
+        ],
+        [
+          78.4006253,
+          17.3007938
+        ],
+        [
+          78.4004963,
+          17.3007938
+        ],
+        [
+          78.4004963,
+          17.3006561
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "V-108",
+    "area": 250,
+    "price": 3550000,
+    "dimensions": "50 x 45 ft",
+    "facing": "East",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "40 ft Park Avenue",
+      "Walking Track"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4004963,
+          17.3007938
+        ],
+        [
+          78.4006253,
+          17.3007938
+        ],
+        [
+          78.4006253,
+          17.3009315
+        ],
+        [
+          78.4004963,
+          17.3009315
+        ],
+        [
+          78.4004963,
+          17.3007938
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "V-109",
+    "area": 222,
+    "price": 3060000,
+    "dimensions": "40 x 50 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Children's Tot-Lot Park",
+      "Clubhouse & Pool",
+      "40 ft Park Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.401629,
+          17.3007938
+        ],
+        [
+          78.4017437,
+          17.3007938
+        ],
+        [
+          78.4017437,
+          17.3009315
+        ],
+        [
+          78.401629,
+          17.3009315
+        ],
+        [
+          78.401629,
+          17.3007938
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "V-110",
+    "area": 222,
+    "price": 3060000,
+    "dimensions": "40 x 50 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Children's Tot-Lot Park",
+      "Clubhouse & Pool",
+      "40 ft Park Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4017437,
+          17.3007938
+        ],
+        [
+          78.4018585,
+          17.3007938
+        ],
+        [
+          78.4018585,
+          17.3009315
+        ],
+        [
+          78.4017437,
+          17.3009315
+        ],
+        [
+          78.4017437,
+          17.3007938
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "V-111",
+    "area": 222,
+    "price": 3060000,
+    "dimensions": "40 x 50 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Children's Tot-Lot Park",
+      "Clubhouse & Pool",
+      "40 ft Park Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4018585,
+          17.3007938
+        ],
+        [
+          78.4019732,
+          17.3007938
+        ],
+        [
+          78.4019732,
+          17.3009315
+        ],
+        [
+          78.4018585,
+          17.3009315
+        ],
+        [
+          78.4018585,
+          17.3007938
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "V-112",
+    "area": 222,
+    "price": 3060000,
+    "dimensions": "40 x 50 ft",
+    "facing": "North",
+    "roadWidth": "40 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Children's Tot-Lot Park",
+      "Clubhouse & Pool",
+      "40 ft Park Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4019732,
+          17.3007938
+        ],
+        [
+          78.4020879,
+          17.3007938
+        ],
+        [
+          78.4020879,
+          17.3009315
+        ],
+        [
+          78.4019732,
+          17.3009315
+        ],
+        [
+          78.4019732,
+          17.3007938
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-201",
+    "area": 200,
+    "price": 2640000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "West Pocket Green",
+      "40 ft Park Avenue",
+      "Central Emerald Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4002812,
+          17.3010416
+        ],
+        [
+          78.4003959,
+          17.3010416
+        ],
+        [
+          78.4003959,
+          17.3011656
+        ],
+        [
+          78.4002812,
+          17.3011656
+        ],
+        [
+          78.4002812,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-204",
+    "area": 200,
+    "price": 2520000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "30 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "30 ft North Ring Road",
+      "West Pocket Green",
+      "Zen Yoga Garden"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4002812,
+          17.3011656
+        ],
+        [
+          78.4003959,
+          17.3011656
+        ],
+        [
+          78.4003959,
+          17.3012895
+        ],
+        [
+          78.4002812,
+          17.3012895
+        ],
+        [
+          78.4002812,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-202",
+    "area": 200,
+    "price": 2640000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "West Pocket Green",
+      "40 ft Park Avenue",
+      "Central Emerald Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4003959,
+          17.3010416
+        ],
+        [
+          78.4005106,
+          17.3010416
+        ],
+        [
+          78.4005106,
+          17.3011656
+        ],
+        [
+          78.4003959,
+          17.3011656
+        ],
+        [
+          78.4003959,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-205",
+    "area": 200,
+    "price": 2520000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "30 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "30 ft North Ring Road",
+      "West Pocket Green",
+      "Zen Yoga Garden"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4003959,
+          17.3011656
+        ],
+        [
+          78.4005106,
+          17.3011656
+        ],
+        [
+          78.4005106,
+          17.3012895
+        ],
+        [
+          78.4003959,
+          17.3012895
+        ],
+        [
+          78.4003959,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-203",
+    "area": 200,
+    "price": 2640000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "West Pocket Green",
+      "40 ft Park Avenue",
+      "Central Emerald Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4005106,
+          17.3010416
+        ],
+        [
+          78.4006253,
+          17.3010416
+        ],
+        [
+          78.4006253,
+          17.3011656
+        ],
+        [
+          78.4005106,
+          17.3011656
+        ],
+        [
+          78.4005106,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-206",
+    "area": 200,
+    "price": 2520000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "30 ft",
+    "status": "reserved",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "30 ft North Ring Road",
+      "West Pocket Green",
+      "Zen Yoga Garden"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4005106,
+          17.3011656
+        ],
+        [
+          78.4006253,
+          17.3011656
+        ],
+        [
+          78.4006253,
+          17.3012895
+        ],
+        [
+          78.4005106,
+          17.3012895
+        ],
+        [
+          78.4005106,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-207",
+    "area": 175,
+    "price": 2470000,
+    "dimensions": "35 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "60 ft Grand Boulevard",
+      "40 ft Park Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.40074,
+          17.3010416
+        ],
+        [
+          78.4008404,
+          17.3010416
+        ],
+        [
+          78.4008404,
+          17.3011656
+        ],
+        [
+          78.40074,
+          17.3011656
+        ],
+        [
+          78.40074,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-210",
+    "area": 175,
+    "price": 2420000,
+    "dimensions": "35 x 45 ft",
+    "facing": "North",
+    "roadWidth": "30 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Zen Yoga Garden",
+      "60 ft Grand Boulevard",
+      "30 ft North Ring Road"
+    ],
+    "coordinates": [
+      [
+        [
+          78.40074,
+          17.3011656
+        ],
+        [
+          78.4008404,
+          17.3011656
+        ],
+        [
+          78.4008404,
+          17.3012895
+        ],
+        [
+          78.40074,
+          17.3012895
+        ],
+        [
+          78.40074,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-208",
+    "area": 175,
+    "price": 2470000,
+    "dimensions": "35 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "60 ft Grand Boulevard",
+      "40 ft Park Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4008404,
+          17.3010416
+        ],
+        [
+          78.4009408,
+          17.3010416
+        ],
+        [
+          78.4009408,
+          17.3011656
+        ],
+        [
+          78.4008404,
+          17.3011656
+        ],
+        [
+          78.4008404,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-211",
+    "area": 175,
+    "price": 2420000,
+    "dimensions": "35 x 45 ft",
+    "facing": "North",
+    "roadWidth": "30 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Zen Yoga Garden",
+      "60 ft Grand Boulevard",
+      "30 ft North Ring Road"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4008404,
+          17.3011656
+        ],
+        [
+          78.4009408,
+          17.3011656
+        ],
+        [
+          78.4009408,
+          17.3012895
+        ],
+        [
+          78.4008404,
+          17.3012895
+        ],
+        [
+          78.4008404,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-209",
+    "area": 175,
+    "price": 2470000,
+    "dimensions": "45 x 35 ft",
+    "facing": "East",
+    "roadWidth": "60 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Central Emerald Park",
+      "60 ft Grand Boulevard",
+      "40 ft Park Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4009408,
+          17.3010416
+        ],
+        [
+          78.4010411,
+          17.3010416
+        ],
+        [
+          78.4010411,
+          17.3011656
+        ],
+        [
+          78.4009408,
+          17.3011656
+        ],
+        [
+          78.4009408,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-212",
+    "area": 175,
+    "price": 2420000,
+    "dimensions": "45 x 35 ft",
+    "facing": "East",
+    "roadWidth": "60 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Zen Yoga Garden",
+      "60 ft Grand Boulevard",
+      "30 ft North Ring Road"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4009408,
+          17.3011656
+        ],
+        [
+          78.4010411,
+          17.3011656
+        ],
+        [
+          78.4010411,
+          17.3012895
+        ],
+        [
+          78.4009408,
+          17.3012895
+        ],
+        [
+          78.4009408,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-213",
+    "area": 175,
+    "price": 2470000,
+    "dimensions": "45 x 35 ft",
+    "facing": "West",
+    "roadWidth": "60 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Clubhouse & Pool",
+      "60 ft Grand Boulevard",
+      "40 ft Park Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4012132,
+          17.3010416
+        ],
+        [
+          78.4013136,
+          17.3010416
+        ],
+        [
+          78.4013136,
+          17.3011656
+        ],
+        [
+          78.4012132,
+          17.3011656
+        ],
+        [
+          78.4012132,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-216",
+    "area": 175,
+    "price": 2380000,
+    "dimensions": "45 x 35 ft",
+    "facing": "West",
+    "roadWidth": "60 ft",
+    "status": "reserved",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Solar & Rainwater Utility Park",
+      "60 ft Grand Boulevard"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4012132,
+          17.3011656
+        ],
+        [
+          78.4013136,
+          17.3011656
+        ],
+        [
+          78.4013136,
+          17.3012895
+        ],
+        [
+          78.4012132,
+          17.3012895
+        ],
+        [
+          78.4012132,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-214",
+    "area": 175,
+    "price": 2470000,
+    "dimensions": "35 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Clubhouse & Pool",
+      "60 ft Grand Boulevard",
+      "40 ft Park Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4013136,
+          17.3010416
+        ],
+        [
+          78.4014139,
+          17.3010416
+        ],
+        [
+          78.4014139,
+          17.3011656
+        ],
+        [
+          78.4013136,
+          17.3011656
+        ],
+        [
+          78.4013136,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-217",
+    "area": 175,
+    "price": 2380000,
+    "dimensions": "35 x 45 ft",
+    "facing": "North",
+    "roadWidth": "30 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Solar & Rainwater Utility Park",
+      "60 ft Grand Boulevard"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4013136,
+          17.3011656
+        ],
+        [
+          78.4014139,
+          17.3011656
+        ],
+        [
+          78.4014139,
+          17.3012895
+        ],
+        [
+          78.4013136,
+          17.3012895
+        ],
+        [
+          78.4013136,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-215",
+    "area": 175,
+    "price": 2470000,
+    "dimensions": "35 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Clubhouse & Pool",
+      "60 ft Grand Boulevard",
+      "40 ft Park Avenue"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4014139,
+          17.3010416
+        ],
+        [
+          78.4015143,
+          17.3010416
+        ],
+        [
+          78.4015143,
+          17.3011656
+        ],
+        [
+          78.4014139,
+          17.3011656
+        ],
+        [
+          78.4014139,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-218",
+    "area": 175,
+    "price": 2380000,
+    "dimensions": "35 x 45 ft",
+    "facing": "North",
+    "roadWidth": "30 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "Solar & Rainwater Utility Park",
+      "60 ft Grand Boulevard"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4014139,
+          17.3011656
+        ],
+        [
+          78.4015143,
+          17.3011656
+        ],
+        [
+          78.4015143,
+          17.3012895
+        ],
+        [
+          78.4014139,
+          17.3012895
+        ],
+        [
+          78.4014139,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-219",
+    "area": 200,
+    "price": 2660000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft Park Avenue",
+      "Clubhouse & Pool",
+      "East Green Buffer"
+    ],
+    "coordinates": [
+      [
+        [
+          78.401629,
+          17.3010416
+        ],
+        [
+          78.4017437,
+          17.3010416
+        ],
+        [
+          78.4017437,
+          17.3011656
+        ],
+        [
+          78.401629,
+          17.3011656
+        ],
+        [
+          78.401629,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-223",
+    "area": 200,
+    "price": 2540000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "30 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "30 ft North Ring Road",
+      "East Green Buffer",
+      "Solar & Rainwater Utility Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.401629,
+          17.3011656
+        ],
+        [
+          78.4017437,
+          17.3011656
+        ],
+        [
+          78.4017437,
+          17.3012895
+        ],
+        [
+          78.401629,
+          17.3012895
+        ],
+        [
+          78.401629,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-220",
+    "area": 200,
+    "price": 2660000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft Park Avenue",
+      "Clubhouse & Pool",
+      "East Green Buffer"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4017437,
+          17.3010416
+        ],
+        [
+          78.4018585,
+          17.3010416
+        ],
+        [
+          78.4018585,
+          17.3011656
+        ],
+        [
+          78.4017437,
+          17.3011656
+        ],
+        [
+          78.4017437,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-224",
+    "area": 200,
+    "price": 2540000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "30 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "30 ft North Ring Road",
+      "East Green Buffer",
+      "Solar & Rainwater Utility Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4017437,
+          17.3011656
+        ],
+        [
+          78.4018585,
+          17.3011656
+        ],
+        [
+          78.4018585,
+          17.3012895
+        ],
+        [
+          78.4017437,
+          17.3012895
+        ],
+        [
+          78.4017437,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-221",
+    "area": 200,
+    "price": 2660000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft Park Avenue",
+      "Clubhouse & Pool",
+      "East Green Buffer"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4018585,
+          17.3010416
+        ],
+        [
+          78.4019732,
+          17.3010416
+        ],
+        [
+          78.4019732,
+          17.3011656
+        ],
+        [
+          78.4018585,
+          17.3011656
+        ],
+        [
+          78.4018585,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-225",
+    "area": 200,
+    "price": 2540000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "30 ft",
+    "status": "reserved",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "30 ft North Ring Road",
+      "East Green Buffer",
+      "Solar & Rainwater Utility Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4018585,
+          17.3011656
+        ],
+        [
+          78.4019732,
+          17.3011656
+        ],
+        [
+          78.4019732,
+          17.3012895
+        ],
+        [
+          78.4018585,
+          17.3012895
+        ],
+        [
+          78.4018585,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-222",
+    "area": 200,
+    "price": 2660000,
+    "dimensions": "40 x 45 ft",
+    "facing": "South",
+    "roadWidth": "40 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "40 ft Park Avenue",
+      "Clubhouse & Pool",
+      "East Green Buffer"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4019732,
+          17.3010416
+        ],
+        [
+          78.4020879,
+          17.3010416
+        ],
+        [
+          78.4020879,
+          17.3011656
+        ],
+        [
+          78.4019732,
+          17.3011656
+        ],
+        [
+          78.4019732,
+          17.3010416
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "B-226",
+    "area": 200,
+    "price": 2540000,
+    "dimensions": "40 x 45 ft",
+    "facing": "North",
+    "roadWidth": "30 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "30 ft North Ring Road",
+      "East Green Buffer",
+      "Solar & Rainwater Utility Park"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4019732,
+          17.3011656
+        ],
+        [
+          78.4020879,
+          17.3011656
+        ],
+        [
+          78.4020879,
+          17.3012895
+        ],
+        [
+          78.4019732,
+          17.3012895
+        ],
+        [
+          78.4019732,
+          17.3011656
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "P-301",
+    "area": 300,
+    "price": 4440000,
+    "dimensions": "54 x 50 ft",
+    "facing": "South",
+    "roadWidth": "30 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "North Walking Track",
+      "Zen Yoga Garden",
+      "30 ft North Ring Road"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4001607,
+          17.3013721
+        ],
+        [
+          78.4003156,
+          17.3013721
+        ],
+        [
+          78.4003156,
+          17.3015098
+        ],
+        [
+          78.4001607,
+          17.3015098
+        ],
+        [
+          78.4001607,
+          17.3013721
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "P-302",
+    "area": 300,
+    "price": 4440000,
+    "dimensions": "54 x 50 ft",
+    "facing": "South",
+    "roadWidth": "30 ft",
+    "status": "sold",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "North Walking Track",
+      "Zen Yoga Garden",
+      "30 ft North Ring Road"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4003156,
+          17.3013721
+        ],
+        [
+          78.4004704,
+          17.3013721
+        ],
+        [
+          78.4004704,
+          17.3015098
+        ],
+        [
+          78.4003156,
+          17.3015098
+        ],
+        [
+          78.4003156,
+          17.3013721
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "P-303",
+    "area": 300,
+    "price": 4440000,
+    "dimensions": "54 x 50 ft",
+    "facing": "South",
+    "roadWidth": "30 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "North Walking Track",
+      "Zen Yoga Garden",
+      "30 ft North Ring Road"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4004704,
+          17.3013721
+        ],
+        [
+          78.4006253,
+          17.3013721
+        ],
+        [
+          78.4006253,
+          17.3015098
+        ],
+        [
+          78.4004704,
+          17.3015098
+        ],
+        [
+          78.4004704,
+          17.3013721
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "P-304",
+    "area": 300,
+    "price": 4440000,
+    "dimensions": "54 x 50 ft",
+    "facing": "South",
+    "roadWidth": "30 ft",
+    "status": "booked",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "North Walking Track",
+      "Solar & Rainwater Utility Park",
+      "East Green Buffer"
+    ],
+    "coordinates": [
+      [
+        [
+          78.401629,
+          17.3013721
+        ],
+        [
+          78.4017839,
+          17.3013721
+        ],
+        [
+          78.4017839,
+          17.3015098
+        ],
+        [
+          78.401629,
+          17.3015098
+        ],
+        [
+          78.401629,
+          17.3013721
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "P-305",
+    "area": 300,
+    "price": 4440000,
+    "dimensions": "54 x 50 ft",
+    "facing": "South",
+    "roadWidth": "30 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "North Walking Track",
+      "Solar & Rainwater Utility Park",
+      "East Green Buffer"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4017839,
+          17.3013721
+        ],
+        [
+          78.4019388,
+          17.3013721
+        ],
+        [
+          78.4019388,
+          17.3015098
+        ],
+        [
+          78.4017839,
+          17.3015098
+        ],
+        [
+          78.4017839,
+          17.3013721
+        ]
+      ]
+    ]
+  },
+  {
+    "plotNumber": "P-306",
+    "area": 300,
+    "price": 4440000,
+    "dimensions": "54 x 50 ft",
+    "facing": "South",
+    "roadWidth": "30 ft",
+    "status": "available",
+    "category": "residential",
+    "isSample": true,
+    "nearbyAmenities": [
+      "North Walking Track",
+      "Solar & Rainwater Utility Park",
+      "East Green Buffer"
+    ],
+    "coordinates": [
+      [
+        [
+          78.4019388,
+          17.3013721
+        ],
+        [
+          78.4020936,
+          17.3013721
+        ],
+        [
+          78.4020936,
+          17.3015098
+        ],
+        [
+          78.4019388,
+          17.3015098
+        ],
+        [
+          78.4019388,
+          17.3013721
+        ]
+      ]
+    ]
+  }
+]
